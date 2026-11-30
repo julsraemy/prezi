@@ -289,6 +289,18 @@ Manifest IIIF : https://ddmal.ca/IIIF-AV-player/samples/Chopin_Etude_Op_10_No_9_
 </div>
 </div>
 
+<div style="font-size: 80%;">
+
+Il s'agit d'une liste non exhaustive. Le rapport ci-dessous donne un aperçu plus large. A noter que d'autres implémentations de IIIF existent en Suisse, mais ne sont pas (entièrement) compatibles avec les spécifications.
+
+</div>
+
+<div style="font-size: 50%;">
+
+Raemy, J. A. (2026). _IIIF in Switzerland: A landscape of compatible platforms and engaged institutions_ [Report]. University of Bern. <https://doi.org/10.5281/zenodo.23242983>
+
+</div>
+
 <!-- 
 
 Question à la salle : votre institution sert-elle déjà ses images en IIIF ? Si oui, savez-vous où trouver le lien vers le Manifest ?
@@ -379,7 +391,7 @@ https://iiif.io/api
 
 ---
 
-![center w:1100](https://julsraemy.ch/prezi/assets/iiif-apis-clover.png)
+![center w:900](https://julsraemy.ch/prezi/assets/iiif-apis-clover.png)
 
 <div style="font-size: 55%;">
 
@@ -469,6 +481,24 @@ Une **seule image maîtresse**, toutes les variantes **à la demande** : pas de 
 
 ---
 
+
+
+<div style="width:100%; max-width:1200px; height:600px; margin:0 auto;">
+  <iframe 
+    src="https://julsraemy.ch/prezi/assets/iiif-image.html?url=https://iiif.ptt-archiv.ch/iiif/3/P-38-2-1851-08.jp2/info.json" 
+    title="Zoom profond sur une image des Archives PTT" 
+    style="width:100%; height:100%; border:none;">
+  </iframe>
+</div>
+
+<div style="font-size: 50%;">
+
+Zoom profond à partir du seul `info.json` : https://iiif.ptt-archiv.ch/iiif/3/P-38-2-1851-08.jp2/info.json
+
+</div>
+
+---
+
 # Pyramide d'images
 
 <div style="width:100%; max-width:1150px; height:470px; margin:0 auto;">
@@ -486,22 +516,6 @@ Allmaps IIIF Pyramid : https://pages.allmaps.org/iiif-pyramid/
 La pyramide est une représentation multirésolution de l'image (JPEG2000, TIFF pyramidal). La visionneuse ne demande que les tuiles visibles au niveau de zoom courant : c'est ce qui rend le zoom profond fluide, même pour une image de 150 mégapixels.
 
 -->
-
----
-
-<div style="width:100%; max-width:1200px; height:600px; margin:0 auto;">
-  <iframe 
-    src="https://julsraemy.ch/prezi/assets/iiif-image.html?url=https://iiif.ptt-archiv.ch/iiif/3/P-38-2-1851-08.jp2/info.json" 
-    title="Zoom profond sur une image des Archives PTT" 
-    style="width:100%; height:100%; border:none;">
-  </iframe>
-</div>
-
-<div style="font-size: 50%;">
-
-Zoom profond à partir du seul `info.json` : https://iiif.ptt-archiv.ch/iiif/3/P-38-2-1851-08.jp2/info.json
-
-</div>
 
 ---
 
