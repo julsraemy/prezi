@@ -330,12 +330,22 @@ Démo en direct : le même livre, servi par e-rara, mais affiché dans Clover, u
 <div><img src="https://julsraemy.ch/prezi/assets/iiif-docuteam-2026/v_tify.jpg" style="width:100%"><br><a href="https://tify.rocks/">TIFY</a></div>
 <div><img src="https://julsraemy.ch/prezi/assets/iiif-docuteam-2026/v_curation.jpg" style="width:100%"><br><a href="https://codh.rois.ac.jp/icp/index.html">IIIF Curation Platform</a></div>
 <div><img src="https://julsraemy.ch/prezi/assets/iiif-docuteam-2026/v_glycerine.jpg" style="width:100%"><br><a href="https://glycerine.io/try-viewer/">Glycerine</a></div>
-<div><img src="https://julsraemy.ch/prezi/assets/iiif-docuteam-2026/v_clover.jpg" style="width:100%"><br><a href="https://samvera-labs.github.io/clover-iiif/docs/viewer/demo">Clover</a></div>
+<div><img src="https://julsraemy.ch/prezi/assets/iiif-docuteam-2026/v_clover.jpg" style="width:100%"><br><a href="https://clover.iiif.library.northwestern.edu/">Clover</a></div>
 </div>
 
 <!-- 
 
 Une même ressource, plusieurs visionneuses : l'institution n'est plus prisonnière d'un logiciel, et les utilisateur·rice·s choisissent l'outil adapté à leur usage. → Exercice a (detektIIIF et Mirador).
+
+-->
+
+---
+
+![bg width:1100px](https://julsraemy.ch/prezi/assets/iiif-apis.gif)
+
+<!-- 
+
+Ce que permettent les API IIIF en une animation : des images et des objets conservés dans des institutions différentes, réunis, comparés et annotés dans un même espace, sans copier les fichiers. C'est la transition vers la partie suivante : comment ça marche concrètement.
 
 -->
 
@@ -369,7 +379,13 @@ https://iiif.io/api
 
 ---
 
-![center w:1100](https://julsraemy.ch/prezi/assets/mirador-coreapis.png)
+![center w:1100](https://julsraemy.ch/prezi/assets/iiif-apis-clover.png)
+
+<div style="font-size: 55%;">
+
+_Portfolio of illustrations showing the White bicycles: then and now_ (1896), Northwestern University Libraries, dans la visionneuse Clover
+
+</div>
 
 <!-- 
 
@@ -455,16 +471,13 @@ Une **seule image maîtresse**, toutes les variantes **à la demande** : pas de 
 
 # Pyramide d'images
 
-<div style="text-align: center;">
-  <video controls loop style="width: 100%; max-width: 1000px; height: auto;">
-    <source src="https://julsraemy.ch/prezi/assets/schoonman-iiif-image-api-tile-pyramid.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
+<div style="width:100%; max-width:1150px; height:470px; margin:0 auto;">
+  <iframe src="https://pages.allmaps.org/iiif-pyramid/embed/?url=https%3A%2F%2Fiiif.micr.io%2FhsdOg&amp;layout=split&amp;header=1&amp;controls=1&amp;minimaps=1&amp;table=1&amp;grid=1&amp;figure=0&amp;sync=1&amp;scrollZoom=0&amp;tilt=right&amp;pyramidLayout=stacked#v=1&amp;image=0%2C0%2C1.557942287&amp;pyramid=0%2C0%2C1.128589247&amp;level=8&amp;layout=split&amp;split=50&amp;tilt=right&amp;arrangement=stacked&amp;grid=1&amp;figure=0&amp;sync=1" title="Allmaps IIIF Pyramid" style="width:100%; height:100%; border:0" loading="lazy" allowfullscreen></iframe>
 </div>
 
-<div style="font-size: 60%;">
+<div style="font-size: 55%;">
 
-https://observablehq.com/@allmaps/tile-pyramid
+Allmaps IIIF Pyramid : https://pages.allmaps.org/iiif-pyramid/
 
 </div>
 
@@ -519,7 +532,19 @@ Le but de l'API Presentation est l'affichage. Les métadonnées qu'elle contient
 
 ---
 
-![bg width:800px](https://julsraemy.ch/prezi/assets/presentationapi-resources.png)
+# Les ressources de l'API Presentation
+
+![center w:1000](https://julsraemy.ch/prezi/assets/iiif-presentation-kaiser.svg)
+
+<!-- 
+
+À gauche, le modèle : une Collection regroupe des Manifests (et d'autres Collections) ; un Manifest contient des conteneurs ; sur chaque conteneur, une annotation de type painting « peint » un contenu (image, son, vidéo, 3D). Les Ranges (structures) regroupent des conteneurs pour former une table des matières.
+
+Le conteneur est le Canvas depuis la version 2.1 ; la version 4.0 y ajoute la Timeline (temps seul) et la Scene (espace 3D). En version 2.1, une Sequence se glissait entre le Manifest et les Canvases ; elle a disparu en 3.0.
+
+À droite, le même modèle sur le fil rouge.
+
+-->
 
 ---
 
@@ -606,25 +631,56 @@ Le Manifest Kaiser contient 168 Canvases et une structure de Ranges : c'est ce q
 
 ---
 
-# Version 2 ou version 3 ?
+# Versions principales du protocole Presentation API
 
-<div style="font-size: 75%;">
+<div style="font-size: 72%;">
 
-| | Presentation API 2.1 | Presentation API 3.0 |
-|---|---|---|
-| Identifiant / type | `@id`, `@type` (`sc:Manifest`) | `id`, `type` (`Manifest`) |
-| Libellés | chaînes simples | multilingues (`{"fr": [...]}`) |
-| Droits | `license`, `attribution` | `rights`, `requiredStatement` |
-| Contenus | images uniquement | images, **audio, vidéo**, 3D (bientôt) |
-| Page web associée | `related` | `homepage` |
-
+| | [Presentation API 2.1](https://iiif.io/api/presentation/2.1/) | [Presentation API 3.0](https://iiif.io/api/presentation/3.0/) | [Presentation API 4.0](https://iiif.io/api/presentation/4.0/) (bêta) |
+|---|---|---|---|
+| Identifiant / type | `@id`, `@type` (`sc:Manifest`) | `id`, `type` (`Manifest`) | inchangé |
+| Libellés | chaînes simples | multilingues (`{"fr": [...]}`) | inchangé |
+| Droits | `license`, `attribution` | `rights`, `requiredStatement` | inchangé |
+| Page web associée | `related` | `homepage` | inchangé |
+| Conteneurs | `Canvas` | `Canvas` (avec durée possible) | `Timeline`, `Canvas`, **`Scene`** |
+| Contenus | images uniquement | images, **audio, vidéo** | images, audio, vidéo, **3D** |
+ 
 </div>
 
-e-rara expose encore la version 2.1. La plupart des visionneuses récentes lisent les deux.
+e-rara expose encore la version 2.1. La plupart des visionneuses récentes lisent la 2.1 et la 3.0.
 
 <!-- 
 
-Point utile pour l'après-midi : vous croiserez les deux versions selon les institutions. La version 3 est plus cohérente et internationale (libellés multilingues), et c'est elle qui ouvre IIIF à l'audiovisuel.
+Point utile pour l'après-midi : vous croiserez les versions 2.1 et 3.0 selon les institutions. La version 3 est plus cohérente et internationale (libellés multilingues), et c'est elle qui ouvre IIIF à l'audiovisuel. La version 4.0 (encore en version de travail, 4.0.0-draft) garde les propriétés de la 3.0 et généralise la notion de conteneur pour accueillir la 3D.
+
+-->
+
+---
+
+# Presentation API 4.0 : trois conteneurs
+
+Un **conteneur** (_Container_) est le cadre de référence dans lequel on « peint » les contenus au moyen d'annotations (`motivation: painting`).
+
+<div style="font-size: 85%;">
+
+| Conteneur | Cadre de référence | Dimensions | Exemple |
+|---|---|---|---|
+| **`Timeline`** | temps seul | `duration` | un enregistrement sonore |
+| **`Canvas`** | plan 2D borné, temps optionnel | `width`, `height` (`duration`) | une page, une photographie, un film |
+| **`Scene`** | espace 3D illimité, temps optionnel | axes x, y, z (`duration`) | un objet en 3D |
+
+</div>
+
+Une `Scene` peut aussi contenir des caméras, des lumières, des sources sonores et des transformations (échelle, rotation, translation).
+
+<div style="font-size: 60%;">
+
+https://iiif.io/api/presentation/4.0/#containers
+
+</div>
+
+<!-- 
+
+En 3.0, tout était peint sur un Canvas, même le son (un Canvas avec seulement une durée). La 4.0 rend ce choix explicite : la Timeline pour ce qui n'a qu'une dimension temporelle, le Canvas pour le plan, la Scene pour l'espace. Le principe reste le même que celui du Manifest Kaiser : des annotations de type painting placent les contenus dans un conteneur. C'est le principe E de LOUD (peu d'exceptions, des modèles cohérents) appliqué à la 3D.
 
 -->
 
@@ -833,17 +889,311 @@ Les grandes entités : objets, œuvres (contenus), personnes et groupes, lieux, 
 
 ---
 
+# Le fil rouge en Linked Art, en bref
+
+![center w:1100](https://julsraemy.ch/prezi/assets/la-kaiser-graph.svg)
+
+<div style="font-size: 55%;">
+
+Vue simplifiée. Couleurs reprises des diagrammes de https://linked.art : personnes et groupes en rose, objet physique en brun, texte en jaune, numérique en bleu clair, événements en bleu, vocabulaires en orange.
+
+</div>
+
+<!-- 
+
+Lire le graphe de gauche à droite : une personne crée un texte, un exemplaire physique porte ce texte, et une ressource numérique (le Manifest IIIF) a pour sujet cet exemplaire. Chaque entité est reliée à des autorités (Wikidata, GND) ou à des vocabulaires (Getty AAT). Le seul lien en pointillé vient de IIIF : le seeAlso du Manifest qui renvoie à la description Linked Art.
+
+Les diapos suivantes montrent le JSON-LD correspondant ; pas besoin de tout lire, ce graphe suffit à suivre.
+
+-->
+
+---
+
+# Le fil rouge en Linked Art : la personne
+
+<div style="display: flex; gap: 24px; align-items: center;">
+<div style="flex: 1.2; font-size: 50%;">
+
+```json
+{
+  "@context": "https://linked.art/ns/v1/linked-art.json",
+  "id": "https://example.org/person/kaiser",
+  "type": "Person",
+  "_label": "Isabelle Kaiser",
+  "identified_by": [
+    { "type": "Name", "content": "Isabelle Kaiser",
+      "classified_as": [
+        { "id": "http://vocab.getty.edu/aat/300404670",
+          "type": "Type", "_label": "Primary Name" } ] }
+  ],
+  "equivalent": [
+    { "id": "http://www.wikidata.org/entity/Q118108", "type": "Person" },
+    { "id": "https://d-nb.info/gnd/116026650", "type": "Person" }
+  ],
+  "born": {
+    "type": "Birth",
+    "timespan": {
+      "type": "TimeSpan",
+      "begin_of_the_begin": "1866-10-01T00:00:00Z",
+      "end_of_the_end": "1866-10-02T23:59:59Z"
+    },
+    "took_place_at": [
+      { "id": "http://www.wikidata.org/entity/Q69140",
+        "type": "Place", "_label": "Beckenried" } ]
+  }
+}
+```
+
+</div>
+<div style="flex: 1; text-align: center;">
+<img src="https://julsraemy.ch/prezi/assets/la-frag-person.svg" alt="Fragment de graphe : la personne Isabelle Kaiser" style="max-width: 100%; max-height: 490px;">
+</div>
+</div>
+
+<div style="font-size: 55%;">
+
+Exemple illustratif (URI en `example.org`), d'après [Wikidata](https://www.wikidata.org/wiki/Q118108) et la [GND](https://d-nb.info/gnd/116026650). Modèle : https://linked.art/model/actor/
+
+</div>
+
+<!-- 
+
+À lire avec la salle, sans documentation (principe C, introspection), en suivant le schéma à droite :
+- identified_by : le nom, classé comme nom principal grâce à l'AAT ;
+- equivalent : la même personne dans Wikidata et la GND, c'est le lien direct avec les autorités du bloc 1 ;
+- born : un événement, avec un intervalle de temps et un lieu. Wikidata donne deux dates de naissance (1er et 2 octobre 1866) : le TimeSpan permet d'exprimer cette incertitude au lieu de trancher.
+
+Non montrés ici mais sur le même motif : le décès (died, Beckenried, 17 février 1925) et la profession (classified_as Poets, elle-même classée comme Occupation : la classification à deux niveaux, principe E).
+
+Les trois personnes du fil rouge suivraient exactement le même motif ; les identifiants d'autorité de Jean-Louis Kuffer et de Meret Oppenheim sont à retrouver dans l'exercice e.
+
+-->
+
+---
+
+# Le fil rouge en Linked Art : le texte
+
+<div style="display: flex; gap: 24px; align-items: center;">
+<div style="flex: 1.2; font-size: 55%;">
+
+```json
+{
+  "@context": "https://linked.art/ns/v1/linked-art.json",
+  "id": "https://example.org/text/sous-les-etoiles",
+  "type": "LinguisticObject",
+  "_label": "Sous les étoiles : poésies",
+  "classified_as": [
+    { "id": "http://vocab.getty.edu/aat/300055931",
+      "type": "Type", "_label": "Poetry" }
+  ],
+  "language": [
+    { "id": "http://vocab.getty.edu/aat/300388306",
+      "type": "Language", "_label": "French" }
+  ],
+  "created_by": {
+    "type": "Creation",
+    "carried_out_by": [
+      { "id": "https://example.org/person/kaiser",
+        "type": "Person", "_label": "Isabelle Kaiser" }
+    ]
+  }
+}
+```
+
+</div>
+<div style="flex: 1; text-align: center;">
+<img src="https://julsraemy.ch/prezi/assets/la-frag-text.svg" alt="Fragment de graphe : le texte Sous les étoiles" style="max-width: 100%; max-height: 470px;">
+</div>
+</div>
+
+<div style="font-size: 55%;">
+
+Exemple illustratif. Modèle : https://linked.art/model/document/
+
+</div>
+
+<!-- 
+
+Le texte, c'est l'œuvre immatérielle : des poèmes en français, créés par Isabelle Kaiser. La création est un événement (comme la naissance), réalisé par la personne de la diapo précédente, désignée par son URI : on navigue de lien en lien, comme sur le Web.
+
+-->
+
+---
+
+# Le fil rouge en Linked Art : l'exemplaire
+
+<div style="display: flex; gap: 24px; align-items: center;">
+<div style="flex: 1.2; font-size: 52%;">
+
+```json
+{
+  "@context": "https://linked.art/ns/v1/linked-art.json",
+  "id": "https://example.org/object/zb-cfm-k-955",
+  "type": "HumanMadeObject",
+  "_label": "Sous les étoiles (ZB Zürich, CFM K 955)",
+  "classified_as": [
+    { "id": "http://vocab.getty.edu/aat/300028051",
+      "type": "Type", "_label": "Books" }
+  ],
+  "identified_by": [
+    { "type": "Identifier", "content": "CFM K 955",
+      "classified_as": [
+        { "id": "http://vocab.getty.edu/aat/300311706",
+          "type": "Type", "_label": "Call Number" } ] }
+  ],
+  "carries": [
+    { "id": "https://example.org/text/sous-les-etoiles",
+      "type": "LinguisticObject",
+      "_label": "Sous les étoiles : poésies" }
+  ],
+  "current_owner": [
+    { "id": "http://www.wikidata.org/entity/Q190260",
+      "type": "Group", "_label": "Zentralbibliothek Zürich" }
+  ]
+}
+```
+
+</div>
+<div style="flex: 1; text-align: center;">
+<img src="https://julsraemy.ch/prezi/assets/la-frag-object.svg" alt="Fragment de graphe : l'exemplaire de la ZB" style="max-width: 100%; max-height: 470px;">
+</div>
+</div>
+
+<div style="font-size: 55%;">
+
+Exemple illustratif. Modèle : https://linked.art/model/object/
+
+</div>
+
+<!-- 
+
+L'exemplaire physique conservé à la ZB, avec sa cote, porte (carries) le texte de la diapo précédente. C'est la distinction entre l'œuvre et l'exemplaire, familière en bibliothèque.
+
+Il manque encore un élément : le lien vers la version numérisée et le Manifest IIIF d'e-rara. C'est l'objet des diapos suivantes.
+
+-->
+
+---
+
 # Relier la description et la présentation
 
-![center](https://julsraemy.ch/prezi/assets/IIIF-LA.svg)
+![center w:1050](https://julsraemy.ch/prezi/assets/la-iiif-kaiser.svg)
+
+<div style="font-size: 55%;">
+
+Vue simplifiée du motif décrit dans https://linked.art/model/digital/, appliqué à l'exemplaire de la ZB et à sa numérisation sur e-rara.
+
+</div>
 
 <!-- 
 
 IIIF pour voir, Linked Art pour décrire, et des liens dans les deux sens :
-- de Linked Art vers IIIF : un objet numérique (DigitalObject) qui pointe vers le Manifest ;
-- de IIIF vers Linked Art : seeAlso dans le Manifest.
+- en haut, de Linked Art vers le Manifest IIIF : l'exemplaire a pour sujet un texte (celui du Manifest), porté numériquement par le Manifest lui-même ;
+- en bas, de Linked Art vers une image : l'exemplaire est représenté par une image, montrée par une image numérique, elle-même disponible via un service conforme à l'API IIIF Image ;
+- en pointillé, de IIIF vers Linked Art : le seeAlso du Manifest.
 
-→ Exercice d : sur LUX, vous retrouverez la chaîne exacte de propriétés. Ne pas la dévoiler ici.
+Les deux diapos suivantes montrent les liens avec le Manifest en JSON.
+
+-->
+
+---
+
+# Linked Art → Manifest IIIF
+
+<style scoped>
+pre { white-space: pre-wrap; }
+</style>
+
+<div style="display: flex; gap: 24px; align-items: center;">
+<div style="flex: 1.2; font-size: 55%;">
+
+```json
+{
+  "@context": "https://linked.art/ns/v1/linked-art.json",
+  "id": "https://example.org/object/zb-cfm-k-955",
+  "type": "HumanMadeObject",
+  "_label": "Sous les étoiles (ZB Zürich, CFM K 955)",
+  "subject_of": [
+    {
+      "type": "LinguisticObject",
+      "digitally_carried_by": [
+        {
+          "type": "DigitalObject",
+          "access_point": [
+            { "id": "https://www.e-rara.ch/i3f/v20/30561631/manifest",
+              "type": "DigitalObject" }
+          ],
+          "conforms_to": [
+            { "id": "http://iiif.io/api/presentation/",
+              "type": "InformationObject" }
+          ],
+          "format": "application/ld+json;profile='http://iiif.io/api/presentation/2/context.json'"
+        }
+      ]
+    }
+  ]
+}
+```
+
+</div>
+<div style="flex: 1; text-align: center;">
+<img src="https://julsraemy.ch/prezi/assets/la-frag-la2iiif.svg" alt="Fragment de graphe : de l'exemplaire au Manifest IIIF" style="max-width: 100%; max-height: 480px;">
+</div>
+</div>
+
+<div style="font-size: 55%;">
+
+Exemple illustratif. Modèle : https://linked.art/model/digital/
+
+</div>
+
+<!-- 
+
+Côté Linked Art : le Manifest est une ressource numérique « au sujet » de l'objet (subject_of), comme le serait sa page web. Le Manifest lui-même est le DigitalObject dont access_point donne l'URL ; conforms_to dit qu'il suit l'API Presentation, et format en précise la version (ici 2, puisque e-rara expose la version 2.1).
+
+-->
+
+---
+
+# Manifest IIIF → Linked Art
+
+<div style="display: flex; gap: 24px; align-items: center;">
+<div style="flex: 1.2; font-size: 60%;">
+
+```json
+{
+  "@context": "http://iiif.io/api/presentation/3/context.json",
+  "id": "https://example.org/iiif/sous-les-etoiles/manifest",
+  "type": "Manifest",
+  "label": { "fr": [ "Sous les étoiles : poésies" ] },
+  "seeAlso": [
+    { "id": "https://example.org/object/zb-cfm-k-955",
+      "type": "Dataset",
+      "label": { "fr": [ "Description Linked Art" ] },
+      "format": "application/ld+json",
+      "profile": "https://linked.art/ns/terms" }
+  ],
+  "items": [ ... ]
+}
+```
+
+</div>
+<div style="flex: 1; text-align: center;">
+<img src="https://julsraemy.ch/prezi/assets/la-frag-iiif2la.svg" alt="Fragment de graphe : du Manifest IIIF à la description Linked Art" style="max-width: 100%; max-height: 470px;">
+</div>
+</div>
+
+<div style="font-size: 55%;">
+
+Exemple illustratif (Manifest fictif en version 3.0). Recette : https://iiif.io/api/cookbook/recipe/0053-seeAlso/ | Profils : https://iiif.io/api/registry/profiles/
+
+</div>
+
+<!-- 
+
+Côté IIIF : un Manifest fictif en version 3.0 qui renvoie à la description sémantique par seeAlso, avec le profil Linked Art enregistré dans le registre IIIF. Le vrai Manifest e-rara (version 2.1) n'a pas ce lien : son seeAlso pointe vers une notice METS.
+
+Deux liens réciproques : IIIF pour voir, Linked Art pour décrire. C'est le cœur de l'approche LOUD. → Exercice d : vous retrouverez ce même motif dans des données réelles, sur LUX.
 
 -->
 
@@ -911,13 +1261,11 @@ Le même objet existe en deux représentations : une page pour les humains, des 
 
 | Personne | Statut | Conséquence |
 |---|---|---|
-| **Isabelle Kaiser** (1866-1925) | Domaine public | Œuvre réutilisable librement |
-| **Jean-Louis Kuffer** ([Q3166832](https://www.wikidata.org/wiki/Q3166832)) | Sous droits | Métadonnées ouvertes, images restreintes |
-| **Meret Oppenheim** (1913-1985) | Sous droits jusqu'en 2055 | Œuvres très documentées, peu d'images réutilisables |
+| **Isabelle Kaiser** (1866-1925) [Q118108](https://www.wikidata.org/entity/Q118108) | Domaine public | Œuvre réutilisable librement |
+| **Jean-Louis Kuffer** (1947-) [Q3166832](https://www.wikidata.org/entity/Q3166832) | Sous droits | Métadonnées ouvertes, images restreintes |
+| **Meret Oppenheim** (1913-1985) [Q61594](https://www.wikidata.org/entity/Q61594) | Sous droits jusqu'en 2055 | Œuvres très documentées, peu d'images réutilisables |
 
 </div>
-
-En Suisse, les droits d'auteur s'éteignent **70 ans après la mort** de l'auteur·e.
 
 <!-- 
 

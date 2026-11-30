@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 480" width="1180" height="480" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+  </marker>
+  <style>
+    .box { stroke: #333; stroke-width: 1.5; }
+    .t { font-size: 18px; font-weight: 600; fill: #111; text-anchor: middle; }
+    .c { font-size: 13.5px; fill: #444; text-anchor: middle; font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; }
+    .edge { stroke: #555; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    .dashed { stroke-dasharray: 7 5; }
+    .lbl { font-size: 14.5px; fill: #222; }
+    .prop { font-size: 12.5px; fill: #666; font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; }
+    .pl { font-size: 14.5px; fill: #222; font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; }
+    .mid { text-anchor: middle; }
+    .start { text-anchor: start; }
+    .end { text-anchor: end; }
+    .note { font-size: 15px; fill: #333; }
+    .head { font-size: 20px; font-weight: 700; fill: #111; }
+  </style>
+</defs>
+
+  <!-- Simplified Linked Art graph of the Kaiser example (book, text, person, IIIF Manifest) -->
+  <rect class="box" x="20" y="40" width="210" height="76" rx="16" fill="#ffffff" stroke-dasharray="6 4"/>
+  <text class="t" x="125.0" y="74.0">Wikidata · GND</text>
+  <text class="c" x="125.0" y="95.0">Q118108 · 116026650</text>
+  <rect class="box" x="640" y="40" width="210" height="76" rx="16" fill="#FFBDCA"/>
+  <text class="t" x="745.0" y="74.0">ZB Zürich</text>
+  <text class="c" x="745.0" y="95.0">Group</text>
+  <rect class="box" x="20" y="212" width="210" height="76" rx="16" fill="#FFBDCA"/>
+  <text class="t" x="125.0" y="246.0">Isabelle Kaiser</text>
+  <text class="c" x="125.0" y="267.0">Person</text>
+  <rect class="box" x="330" y="212" width="210" height="76" rx="16" fill="#fffa40"/>
+  <text class="t" x="435.0" y="246.0">Sous les étoiles</text>
+  <text class="c" x="435.0" y="267.0">LinguisticObject</text>
+  <rect class="box" x="640" y="212" width="210" height="76" rx="16" fill="#E1BA9C"/>
+  <text class="t" x="745.0" y="246.0">ZB copy</text>
+  <text class="c" x="745.0" y="267.0">HumanMadeObject</text>
+  <rect class="box" x="950" y="212" width="210" height="76" rx="16" fill="#cfe8ff"/>
+  <text class="t" x="1055.0" y="246.0">IIIF Manifest</text>
+  <text class="c" x="1055.0" y="267.0">DigitalObject</text>
+  <rect class="box" x="20" y="384" width="210" height="76" rx="16" fill="#96e0f6"/>
+  <text class="t" x="125.0" y="418.0">Beckenried</text>
+  <text class="c" x="125.0" y="439.0">1866 – 1925</text>
+  <rect class="box" x="330" y="384" width="210" height="76" rx="16" fill="#FAB565"/>
+  <text class="t" x="435.0" y="418.0">Poetry · French</text>
+  <text class="c" x="435.0" y="439.0">Getty AAT</text>
+  <rect class="box" x="640" y="384" width="210" height="76" rx="16" fill="#FAB565"/>
+  <text class="t" x="745.0" y="418.0">Book · CFM K 955</text>
+  <text class="c" x="745.0" y="439.0">Getty AAT · call number</text>
+  <path class="edge" d="M330,250 L232,250"/>
+  <text class="pl mid" x="281" y="244">created_by</text>
+  <path class="edge" d="M640,250 L542,250"/>
+  <text class="pl mid" x="591" y="244">carries</text>
+  <path class="edge" d="M850,232 L948,232"/>
+  <text class="pl mid" x="899" y="222">subject_of</text>
+  <path class="edge dashed" d="M950,272 L852,272"/>
+  <text class="pl mid" x="901" y="304">seeAlso</text>
+  <text class="prop mid" x="901" y="316">(IIIF)</text>
+  <path class="edge" d="M125,212 L125,118"/>
+  <text class="pl start" x="135" y="170">equivalent</text>
+  <path class="edge" d="M745,212 L745,118"/>
+  <text class="pl start" x="755" y="170">current_owner</text>
+  <path class="edge" d="M125,288 L125,382"/>
+  <text class="pl start" x="135" y="342">born, died</text>
+  <path class="edge" d="M435,288 L435,382"/>
+  <text class="pl start" x="445" y="342">classified_as, language</text>
+  <path class="edge" d="M745,288 L745,382"/>
+  <text class="pl start" x="755" y="342">classified_as, identified_by</text>
+</svg>

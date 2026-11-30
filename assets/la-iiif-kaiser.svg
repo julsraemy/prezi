@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" width="1160" height="520" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+  </marker>
+  <style>
+    .box { stroke: #333; stroke-width: 1.5; }
+    .t { font-size: 18px; font-weight: 600; fill: #111; text-anchor: middle; }
+    .c { font-size: 13.5px; fill: #444; text-anchor: middle; font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; }
+    .edge { stroke: #555; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    .dashed { stroke-dasharray: 7 5; }
+    .lbl { font-size: 14.5px; fill: #222; }
+    .prop { font-size: 12.5px; fill: #666; font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; }
+    .pl { font-size: 14.5px; fill: #222; font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; }
+    .mid { text-anchor: middle; }
+    .start { text-anchor: start; }
+    .end { text-anchor: end; }
+    .note { font-size: 15px; fill: #333; }
+    .head { font-size: 20px; font-weight: 700; fill: #111; }
+  </style>
+</defs>
+
+  <!-- Linked Art description of the Kaiser copy linked to its IIIF Manifest and Image service -->
+  <rect class="box" x="20" y="214" width="220" height="72" rx="16" fill="#E1BA9C"/>
+  <text class="t" x="130.0" y="246.0">ZB copy</text>
+  <text class="c" x="130.0" y="267.0">HumanMadeObject</text>
+  <rect class="box" x="300" y="50" width="200" height="72" rx="16" fill="#fffa40"/>
+  <text class="t" x="400.0" y="82.0">Manifest text</text>
+  <text class="c" x="400.0" y="103.0">LinguisticObject</text>
+  <rect class="box" x="660" y="50" width="200" height="72" rx="16" fill="#cfe8ff"/>
+  <text class="t" x="760.0" y="82.0">IIIF Manifest</text>
+  <text class="c" x="760.0" y="103.0">DigitalObject</text>
+  <rect class="box" x="300" y="360" width="200" height="72" rx="16" fill="#fffa40"/>
+  <text class="t" x="400.0" y="392.0">Page image</text>
+  <text class="c" x="400.0" y="413.0">VisualItem</text>
+  <rect class="box" x="660" y="360" width="200" height="72" rx="16" fill="#cfe8ff"/>
+  <text class="t" x="760.0" y="392.0">Digital image</text>
+  <text class="c" x="760.0" y="413.0">DigitalObject</text>
+  <rect class="box" x="950" y="360" width="195" height="72" rx="16" fill="#a9cdf2"/>
+  <text class="t" x="1047.5" y="392.0">Image API service</text>
+  <text class="c" x="1047.5" y="413.0">DigitalService</text>
+  <rect x="905" y="20" width="240" height="48" rx="8" fill="#f4f4ea" stroke="#999"/>
+  <text class="prop mid" x="1025.0" y="39">access_point</text>
+  <text class="lbl mid" x="1025.0" y="59" style="font-size:13.5px">e-rara.ch/i3f/v20/30561631/manifest</text>
+  <rect x="905" y="84" width="240" height="48" rx="8" fill="#f4f4ea" stroke="#999"/>
+  <text class="prop mid" x="1025.0" y="103">conforms_to</text>
+  <text class="lbl mid" x="1025.0" y="123" style="font-size:13.5px">IIIF Presentation API</text>
+  <path class="edge" d="M860,74 L903,50"/>
+  <path class="edge" d="M860,100 L903,106"/>
+  <rect x="905" y="250" width="240" height="48" rx="8" fill="#f4f4ea" stroke="#999"/>
+  <text class="prop mid" x="1025.0" y="269">access_point</text>
+  <text class="lbl mid" x="1025.0" y="289" style="font-size:13.5px">e-rara.ch/i3f/v20/30561632</text>
+  <path class="edge" d="M1047,360 L1047,300"/>
+  <rect x="905" y="462" width="240" height="48" rx="8" fill="#f4f4ea" stroke="#999"/>
+  <text class="prop mid" x="1025.0" y="481">conforms_to</text>
+  <text class="lbl mid" x="1025.0" y="501" style="font-size:13.5px">IIIF Image API</text>
+  <path class="edge" d="M1035,432 L1035,460"/>
+  <path class="edge" d="M130,214 L130,86 L298,86"/>
+  <text class="pl start" x="140" y="158">subject_of</text>
+  <path class="edge" d="M500,86 L658,86"/>
+  <text class="pl mid" x="579" y="40">digitally_carried_by</text>
+  <path class="edge" d="M130,286 L130,396 L298,396"/>
+  <text class="pl start" x="140" y="338">representation</text>
+  <path class="edge" d="M500,396 L658,396"/>
+  <text class="pl mid" x="579" y="346">digitally_shown_by</text>
+  <path class="edge" d="M860,396 L948,396"/>
+  <text class="pl mid" x="904" y="346">digitally_available_via</text>
+  <path class="edge dashed" d="M720,122 L720,250 L242,250"/>
+  <text class="lbl start" x="420" y="240">seeAlso (from the IIIF Manifest)</text>
+</svg>
