@@ -281,9 +281,11 @@ Manifest IIIF : https://ddmal.ca/IIIF-AV-player/samples/Chopin_Etude_Op_10_No_9_
 
 ### Musées et culture
 
+- [Stiftung für Kunst, Kultur und Geschichte](https://digital.skkg.ch/) (SKKG)
 - [Kunstmuseum Basel](https://iiif.kumu.swiss/)
 - [Kunsthaus Zürich](https://digital.kunsthaus.ch/)
-- [BodmerLab](https://bodmerlab.unige.ch/) (UNIGE)
+- [Swiss Performing Arts Platform](https://www.performing-arts.ch/) (SAPA)
+- [BodmerLab](https://bodmerlab.unige.ch/) (Université de Genève)
 - [Plume](https://plume.epfl.ch/) (EPFL)
 
 </div>
