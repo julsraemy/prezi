@@ -257,12 +257,13 @@ Manifest IIIF : https://ddmal.ca/IIIF-AV-player/samples/Chopin_Etude_Op_10_No_9_
 
 ### Plateformes mutualisées
 
-- [e-codices](https://www.e-codices.ch/) : manuscrits
-- [e-manuscripta](https://www.e-manuscripta.ch/) : manuscrits numérisés
-- [e-rara](https://www.e-rara.ch/) : imprimés numérisés
-- [e-periodica](https://www.e-periodica.ch/) : revues
-- [Fragmentarium](https://fragmentarium.ms/) : fragments médiévaux
-- [ZentralGut](https://zentralgut.ch/) : Suisse centrale
+- [e-codices](https://www.e-codices.ch/)
+- [e-manuscripta](https://www.e-manuscripta.ch/)
+- [e-rara](https://www.e-rara.ch/)
+- [e-periodica](https://www.e-periodica.ch/)
+- [Fragmentarium](https://fragmentarium.ms/)
+- [ZentralGut](https://zentralgut.ch/)
+- [Books as Data](https://books-as-data.ch/)
 
 </div>
 <div style="flex: 1;">
@@ -271,9 +272,9 @@ Manifest IIIF : https://ddmal.ca/IIIF-AV-player/samples/Chopin_Etude_Op_10_No_9_
 
 - [Archives fédérales suisses](https://www.recherche.bar.admin.ch/)
 - [Archives PTT](https://www.pttarchiv.ch/)
-- [DaSCH](https://www.dasch.swiss) (membre du consortium)
-- [Université de Berne](https://www.unibe.ch/) (membre du consortium)
+- [DaSCH](https://www.dasch.swiss)
 - [PARC](https://www.parc-portal.org/) (Université de Bâle)
+- [Hedera](https://hedera.unige.ch/) (Université de Genève)
 
 </div>
 <div style="flex: 1;">
@@ -284,7 +285,6 @@ Manifest IIIF : https://ddmal.ca/IIIF-AV-player/samples/Chopin_Etude_Op_10_No_9_
 - [Kunsthaus Zürich](https://digital.kunsthaus.ch/)
 - [BodmerLab](https://bodmerlab.unige.ch/) (UNIGE)
 - [Plume](https://plume.epfl.ch/) (EPFL)
-- [Bilder der Schweiz online](https://www.bilder-der-schweiz.online)
 
 </div>
 </div>
