@@ -6,72 +6,109 @@
 <title>IIIF Around the World</title>
 <!-- Map of IIIF adopters, museums and consortium members for embedding in the decks.
      Data: assets/iiif-map.geojson, built by scripts/iiif-map-data.py from the
-     IIIF community map (https://bit.ly/iiifmap). Basemap: Natural Earth 1:110m countries
-     (public domain), assets/world-countries-110m.geojson, drawn locally: no tile service. -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+     IIIF community map (https://bit.ly/iiifmap) and the IIIF Consortium members page.
+     Basemap: Natural Earth 1:110m countries (public domain), assets/world-countries-110m.geojson.
+     Equal Earth projection (D3), drawn locally: no tile service. -->
 <style>
-  html, body, #map { height: 100%; margin: 0; }
-  body { background: #eef2f5; font: 14px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  #map { background: #eef2f5; }
-  .legend { background: rgba(255,255,255,.92); padding: 8px 12px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.2); color: #222; }
+  html, body { height: 100%; margin: 0; }
+  body { background: #eef2f5; font: 14px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #222; overflow: hidden; }
+  #map { position: absolute; inset: 0; }
+  svg { display: block; width: 100%; height: 100%; cursor: grab; }
+  svg:active { cursor: grabbing; }
+  .country { fill: #d9dde1; stroke: #ffffff; stroke-width: 0.6; vector-effect: non-scaling-stroke; }
+  .sphere { fill: #eef2f5; }
+  .dot { stroke: #ffffff; vector-effect: non-scaling-stroke; }
+  .legend { position: absolute; left: 10px; bottom: 10px; background: rgba(255,255,255,.92); padding: 8px 12px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
   .legend div { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
-  .dot { display: inline-block; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+  .legend span.key { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); flex: none; }
+  .zoom { position: absolute; left: 10px; top: 10px; display: flex; flex-direction: column; gap: 4px; }
+  .zoom button { width: 32px; height: 32px; font: 600 18px/1 system-ui, sans-serif; border: 0; border-radius: 6px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); cursor: pointer; }
+  .tip { position: absolute; pointer-events: none; background: rgba(20,20,20,.88); color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 13px; white-space: nowrap; display: none; }
+  .credit { position: absolute; right: 6px; bottom: 4px; font-size: 11px; color: #555; background: rgba(255,255,255,.7); padding: 1px 5px; border-radius: 3px; }
+  .credit a { color: #2873AB; }
   .message { display: grid; place-items: center; height: 100%; padding: 1em; text-align: center; }
 </style>
 </head>
 <body>
 <div id="map"></div>
-<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<div class="zoom"><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zout" type="button" aria-label="Zoom out">−</button></div>
+<div class="legend" id="legend"></div>
+<div class="tip" id="tip"></div>
+<div class="credit">Basemap: <a href="https://www.naturalearthdata.com/">Natural Earth</a> · Equal Earth projection</div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script>
   (function () {
     var el = document.getElementById("map");
-    if (!window.L) { el.innerHTML = '<div class="message">The map could not be loaded.</div>'; return; }
+    if (!window.d3) { el.innerHTML = '<div class="message">The map could not be loaded.</div>'; return; }
 
+    var R = 4.2;  // same radius for every point
     var STYLE = {
-      member:    { color: "#ED1D33", radius: 6.5, label: "Consortium member" },
-      associate: { color: "#F28C28", radius: 5.5, label: "Consortium associate member" },
-      museum:    { color: "#2873AB", radius: 4,   label: "Museum" },
-      adopter:   { color: "#7A8C99", radius: 4,   label: "Other adopter" }
+      member:    { color: "#ED1D33", label: "Consortium full member" },
+      associate: { color: "#F28C28", label: "Consortium associate member" },
+      museum:    { color: "#2873AB", label: "Museum" },
+      adopter:   { color: "#2E6B3F", label: "Other adopter" }
     };
     var ORDER = ["adopter", "museum", "associate", "member"];  // drawn bottom to top
 
-    var map = L.map(el, { scrollWheelZoom: false, minZoom: 1, maxZoom: 7, zoomSnap: 0.25,
-                          maxBounds: [[-70, -200], [85, 200]], maxBoundsViscosity: 1 });
-    map.fitBounds([[-45, -130], [70, 155]]);
-    map.attributionControl.setPrefix(false);
-    map.attributionControl.addAttribution('Basemap: <a href="https://www.naturalearthdata.com/">Natural Earth</a>');
+    var legend = document.getElementById("legend");
+    ORDER.slice().reverse().forEach(function (k) {
+      var row = document.createElement("div");
+      var key = document.createElement("span");
+      key.className = "key"; key.style.background = STYLE[k].color;
+      row.appendChild(key); row.appendChild(document.createTextNode(STYLE[k].label));
+      legend.appendChild(row);
+    });
 
-    fetch("world-countries-110m.geojson").then(function (r) { return r.json(); }).then(function (world) {
-      L.geoJSON(world, { interactive: false,
-        style: { fillColor: "#d9dde1", fillOpacity: 1, color: "#ffffff", weight: 0.8 } }).addTo(map).bringToBack();
-    }).catch(function () {});
+    var W = el.clientWidth, H = el.clientHeight;
+    var svg = d3.select(el).append("svg").attr("viewBox", [0, 0, W, H]);
+    var g = svg.append("g");
+    var tip = document.getElementById("tip");
 
-    var legend = L.control({ position: "bottomleft" });
-    legend.onAdd = function () {
-      var div = L.DomUtil.create("div", "legend");
-      ORDER.slice().reverse().forEach(function (k) {
-        var s = STYLE[k], d = 2 * s.radius;
-        var row = document.createElement("div");
-        row.innerHTML = '<span class="dot" style="width:' + d + 'px;height:' + d + 'px;background:' + s.color + '"></span>';
-        row.appendChild(document.createTextNode(s.label));
-        div.appendChild(row);
+    Promise.all([d3.json("world-countries-110m.geojson"), d3.json("iiif-map.geojson")]).then(function (res) {
+      var world = res[0], data = res[1];
+      var projection = d3.geoEqualEarth().fitExtent([[8, 8], [W - 8, H - 8]], world);
+      var path = d3.geoPath(projection);
+
+      g.append("path").attr("class", "sphere").attr("d", path({ type: "Sphere" }));
+      g.append("g").selectAll("path").data(world.features).join("path").attr("class", "country").attr("d", path);
+
+      var nodes = data.features.map(function (f) {
+        var p = projection(f.geometry.coordinates);
+        return { name: f.properties.name, cat: f.properties.category, x: p[0], y: p[1], x0: p[0], y0: p[1] };
       });
-      return div;
-    };
-    legend.addTo(map);
 
-    fetch("iiif-map.geojson").then(function (r) { return r.json(); }).then(function (data) {
+      // Consortium members sharing a city (e.g. Kakadu Software and Systemik Solutions in Sydney)
+      // are nudged apart so that none hides another; other points keep their exact position.
+      var consortium = nodes.filter(function (n) { return n.cat === "member" || n.cat === "associate"; });
+      d3.forceSimulation(consortium)
+        .force("x", d3.forceX(function (n) { return n.x0; }).strength(0.4))
+        .force("y", d3.forceY(function (n) { return n.y0; }).strength(0.4))
+        .force("collide", d3.forceCollide(R * 0.6))
+        .stop().tick(120);
+
+      var dots = g.append("g");
       ORDER.forEach(function (cat) {
-        L.geoJSON(data, {
-          filter: function (f) { return f.properties.category === cat; },
-          pointToLayer: function (f, latlng) {
-            var s = STYLE[cat];
-            return L.circleMarker(latlng, { radius: s.radius, fillColor: s.color, fillOpacity: .9, color: "#fff", weight: 1.2 });
-          },
-          onEachFeature: function (f, layer) { var t = document.createElement("span"); t.textContent = f.properties.name; layer.bindTooltip(t); }
-        }).addTo(map);
+        dots.append("g").selectAll("circle").data(nodes.filter(function (n) { return n.cat === cat; })).join("circle")
+          .attr("class", "dot").attr("cx", function (n) { return n.x; }).attr("cy", function (n) { return n.y; })
+          .attr("r", R).attr("fill", STYLE[cat].color).attr("stroke-width", 1)
+          .on("mousemove", function (ev, n) {
+            tip.textContent = n.name; tip.style.display = "block";
+            tip.style.left = (ev.clientX + 12) + "px"; tip.style.top = (ev.clientY - 10) + "px";
+          })
+          .on("mouseleave", function () { tip.style.display = "none"; });
       });
-    }).catch(function () {});
+
+      // Zoom: drag to pan, double-click or buttons to zoom; the wheel is left to the slides.
+      var zoom = d3.zoom().scaleExtent([1, 10]).translateExtent([[0, 0], [W, H]])
+        .filter(function (ev) { return ev.type !== "wheel" && !ev.button; })
+        .on("zoom", function (ev) {
+          g.attr("transform", ev.transform);
+          dots.selectAll("circle").attr("r", R / ev.transform.k);
+        });
+      svg.call(zoom);
+      document.getElementById("zin").onclick = function () { svg.transition().duration(300).call(zoom.scaleBy, 1.8); };
+      document.getElementById("zout").onclick = function () { svg.transition().duration(300).call(zoom.scaleBy, 1 / 1.8); };
+    }).catch(function () { el.innerHTML = '<div class="message">The map data could not be loaded.</div>'; });
   })();
 </script>
 </body>

@@ -304,6 +304,7 @@ Storytelling : guider le public à travers une image par une suite d'annotations
 <div style="font-size: 60%;">
 
 The Leiden Collection, Curtain Viewer : https://www.theleidencollection.com/viewer/david-and-uriah/
+Manifest IIIF : https://www.theleidencollection.com/iiif/presentation/v2/2568/manifest/
 
 </div>
 
@@ -413,41 +414,52 @@ Le consortium IIIF (73 membres en 2026 : 3 membres « Champion », 44 membres à
 
 # IIIF en Suisse
 
-<div style="display: flex; gap: 30px; font-size: 70%;">
+<div style="display: flex; gap: 24px; font-size: 62%;">
 <div style="flex: 1;">
 
-### Plateformes mutualisées
+### Bibliothèques
 
+_plateformes mutualisées_
 - [e-codices](https://www.e-codices.ch/)
 - [e-manuscripta](https://www.e-manuscripta.ch/)
 - [e-rara](https://www.e-rara.ch/)
 - [e-periodica](https://www.e-periodica.ch/)
 - [Fragmentarium](https://fragmentarium.ms/)
 - [ZentralGut](https://zentralgut.ch/)
-- [Books as Data](https://books-as-data.ch/)
+
+_institutions_
+- [Bibliothèque de Genève - Manuscrits et archives privées](https://archives.bge-geneve.ch)
+- [Plume](https://plume.epfl.ch/) (EPFL)
 
 </div>
 <div style="flex: 1;">
 
-### Archives et recherche
+### Archives
 
 - [Archives fédérales suisses](https://www.recherche.bar.admin.ch/)
+- [Archives de la Ville de Genève](https://archives.geneve.ch)
 - [Archives PTT](https://www.pttarchiv.ch/)
+- [Swiss Performing Arts Platform](https://www.performing-arts.ch/) (SAPA)
+
+</div>
+<div style="flex: 1;">
+
+### Musées et fondations
+
+- [Kunstmuseum Basel](https://iiif.kumu.swiss/)
+- [Kunsthaus Zürich](https://digital.kunsthaus.ch/)
+- [SKKG](https://digital.skkg.ch/) (Stiftung für Kunst, Kultur und Geschichte)
+- [BodmerLab](https://bodmerlab.unige.ch/) (Fondation Bodmer et Université de Genève)
+
+</div>
+<div style="flex: 1;">
+
+### Recherche et infrastructures
+
 - [DaSCH](https://www.dasch.swiss)
 - [PARC](https://www.parc-portal.org/) (Université de Bâle)
 - [Hedera](https://hedera.unige.ch/) (Université de Genève)
-
-</div>
-<div style="flex: 1;">
-
-### Musées et culture
-
-- [Stiftung für Kunst, Kultur und Geschichte](https://digital.skkg.ch/) (SKKG)
-- [Kunstmuseum Basel](https://iiif.kumu.swiss/)
-- [Kunsthaus Zürich](https://digital.kunsthaus.ch/)
-- [Swiss Performing Arts Platform](https://www.performing-arts.ch/) (SAPA)
-- [BodmerLab](https://bodmerlab.unige.ch/) (Université de Genève)
-- [Plume](https://plume.epfl.ch/) (EPFL)
+- [Books as Data](https://books-as-data.ch/)
 
 </div>
 </div>
@@ -594,23 +606,24 @@ C'est l'image que vous manipulerez dans l'échauffement de cet après-midi (exer
 
 # Activité : devinez l'URL
 
-<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; text-align: center; align-items: end;">
-<div><img src="https://iiif.ptt-archiv.ch/iiif/3/P-38-2-1851-08.jp2/full/250,/0/default.jpg" style="width:100%"><br><b>A</b></div>
+<div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; text-align: center; align-items: end;">
+<div><img src="https://iiif.ptt-archiv.ch/iiif/3/P-38-2-1851-08.jp2/full/250,/0/default.jpg" style="width:100%; outline: 3px solid #465B64;"><br><b>Référence</b><br><code style="font-size:55%">full/250,/0/default.jpg</code></div>
+<div><img src="https://iiif.ptt-archiv.ch/iiif/3/P-38-2-1851-08.jp2/full/80,/0/default.jpg"><br><b>A</b></div>
 <div><img src="https://iiif.ptt-archiv.ch/iiif/3/P-38-2-1851-08.jp2/pct:0,0,50,50/250,/0/default.jpg" style="width:100%"><br><b>B</b></div>
-<div><img src="https://iiif.ptt-archiv.ch/iiif/3/P-38-2-1851-08.jp2/full/,250/90/default.jpg" style="height:250px"><br><b>C</b></div>
+<div><img src="https://iiif.ptt-archiv.ch/iiif/3/P-38-2-1851-08.jp2/full/250,/90/default.jpg" style="width:75%"><br><b>C</b></div>
 <div><img src="https://iiif.ptt-archiv.ch/iiif/3/P-38-2-1851-08.jp2/full/250,/0/gray.jpg" style="width:100%"><br><b>D</b></div>
 </div>
 
 <div style="font-size: 80%;">
 
-Quel paramètre a changé pour chaque variante ?
+Par rapport à la référence, quel paramètre a changé pour chaque variante ?
 `.../{region}/{size}/{rotation}/{quality}.{format}`
 
 </div>
 
 <!-- 
 
-2 minutes, à deux. Ne pas montrer la solution avant d'avoir recueilli quelques réponses.
+2 minutes, à deux. Ne pas montrer la solution avant d'avoir recueilli quelques réponses. Chaque variante ne change qu'un seul paramètre par rapport à la référence ; A est affichée à sa taille réelle (80 pixels de large).
 
 -->
 
@@ -622,9 +635,10 @@ Quel paramètre a changé pour chaque variante ?
 
 | | Paramètre | URL |
 |---|---|---|
-| **A** | `size` | `.../full/250,/0/default.jpg` |
+| Référence | | `.../full/250,/0/default.jpg` |
+| **A** | `size` | `.../full/80,/0/default.jpg` |
 | **B** | `region` | `.../pct:0,0,50,50/250,/0/default.jpg` |
-| **C** | `rotation` | `.../full/,250/90/default.jpg` |
+| **C** | `rotation` | `.../full/250,/90/default.jpg` |
 | **D** | `quality` | `.../full/250,/0/gray.jpg` |
 
 </div>
@@ -850,7 +864,11 @@ Le Manifest Kaiser contient 168 Canvases et une structure de Ranges : c'est ce q
  
 </div>
 
-e-rara expose encore la version 2.1. La plupart des visionneuses récentes lisent la 2.1 et la 3.0.
+<div style="font-size: 75%;">
+
+e-rara expose encore la version 2.1 de l'API Presentation. La plupart des clients (visionneuses et lecteurs) récents lisent la 2.1 et la 3.0, certains comprennent déjà la version 4.0 (cf. https://iiif.io/api/cookbook/recipe/matrix/). 
+
+</div>
 
 <!-- 
 
