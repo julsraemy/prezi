@@ -281,15 +281,24 @@ fragment_la2iiif()
 fragment_iiif2la()
 
 def fragment_manifest():
-    s = Svg(580, 430, "Fragment: the Kaiser IIIF Manifest (Presentation API 2.1) and its main properties")
-    s.box(10, 170, 190, 84, "Sous les étoiles", "sc:Manifest (2.1)", C["manifest"])
-    s.raw('<path class="edge" d="M200,212 L232,212" style="marker-end:none"/>')
-    s.raw('<line x1="232" y1="44" x2="232" y2="378" stroke="#555" stroke-width="2"/>')
+    s = Svg(580, 520, "Fragment: the Kaiser IIIF Manifest (Presentation API 2.1) and its main properties")
+    s.box(10, 214, 190, 84, "Sous les étoiles", "sc:Manifest (2.1)", C["manifest"])
+    s.raw('<path class="edge" d="M200,256 L232,256" style="marker-end:none"/>')
+    s.raw('<line x1="232" y1="44" x2="232" y2="472" stroke="#555" stroke-width="2"/>')
 
-    def child(y, h, prop, lines, col, dashed=False):
-        s.edge([(232, y + 24), (258, y + 24)])
-        dash = ' stroke-dasharray="6 4"' if dashed else ""
-        s.raw(f'<rect class="box" x="260" y="{y}" width="300" height="{h}" rx="12" fill="{col}"{dash}/>')
+    def child(y, h, prop, lines, col, dashed=False, warn=False):
+        if warn:
+            # declared but not working: amber connector and frame, warning sign
+            s.raw(f'<path d="M232,{y + 24} L254,{y + 24}" stroke="#d97706" stroke-width="2.5" fill="none"/>')
+            s.raw(f'<path d="M252,{y + 18} L260,{y + 24} L252,{y + 30} z" fill="#d97706"/>')
+            s.raw(f'<rect x="260" y="{y}" width="300" height="{h}" rx="12" fill="#fff4e0" stroke="#d97706" stroke-width="2.5"/>')
+            tx, ty = 528, y + 10
+            s.raw(f'<path d="M{tx},{ty} L{tx + 22},{ty + 38} L{tx - 22},{ty + 38} z" fill="#f59e0b" stroke="#b45309" stroke-width="1.5" stroke-linejoin="round"/>')
+            s.raw(f'<text x="{tx}" y="{ty + 33}" text-anchor="middle" style="font-size:22px;font-weight:800;fill:#3b2500">!</text>')
+        else:
+            s.edge([(232, y + 24), (258, y + 24)])
+            dash = ' stroke-dasharray="6 4"' if dashed else ""
+            s.raw(f'<rect class="box" x="260" y="{y}" width="300" height="{h}" rx="12" fill="{col}"{dash}/>')
         s.raw(f'<text class="prop start" x="276" y="{y + 22}">{escape(prop)}</text>')
         for i, t in enumerate(lines):
             s.raw(f'<text class="lbl start" x="276" y="{y + 46 + i * 21}">{escape(t)}</text>')
@@ -298,7 +307,8 @@ def fragment_manifest():
                                                  "Besitzende Institution", "DOI"], C["literal"])
     child(186, 58, "attribution", ["e-rara, the platform for digitized..."], C["literal"])
     child(260, 78, "seeAlso", ["METS record", "application/xml"], C["digital"])
-    child(354, 58, "license", ["missing: no machine-readable rights"], "#ffffff", dashed=True)
+    child(354, 78, "service", ["Content Search API 1.0", "declared, but does not work"], None, warn=True)
+    child(448, 58, "license", ["missing: no machine-readable rights"], "#ffffff", dashed=True)
     s.save("iiif-frag-manifest.svg")
 
 

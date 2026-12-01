@@ -65,7 +65,7 @@ En fond : la carte des courses postales suisses de 1851 (Archives PTT), un rése
 4. **LOUD** : cinq principes pour des données utilisables
 5. **Linked Art** : décrire le patrimoine, relier les images
 6. **Droits et limites** : copyfraud, robots et gouvernance
-7. **Cet après-midi** : vers les exercices
+7. **Synthèse et suite** : vers les exercices
 
 </div>
 
@@ -130,15 +130,20 @@ Question à la salle (à main levée) : qui a déjà écrit une requête SPARQL 
 
 ---
 
-![bg opacity:.3](https://www.artic.edu/iiif/2/a6b1cdb3-accf-a52f-78df-cb39de3be5c6/full/1000,/0/default.jpg)
-![bg opacity:.3](https://www.artic.edu/iiif/2/400aafd7-392c-cd87-b8b4-0ff2faedf967/full/1000,/0/default.jpg)
-![bg opacity:.3](https://www.artic.edu/iiif/2/1542469c-b658-6e13-5701-dad656f51733/full/1000,/0/default.jpg)
+![bg opacity:.3](https://media.getty.edu/iiif/image/0dd0592d-5542-4590-a9f5-571864e1c68c/full/1000,/0/default.jpg)
+![bg opacity:.3](https://books-as-data.ch/media/iiif/3/gbooks/ubbs-00120093_00000398.jp2/full/1000,/0/default.jpg)
+![bg opacity:.3](https://iiif.hedera.unige.ch/iiif/2/bodmerlab/1072205288/1072205288_015.jpg/full/1000,/0/default.jpg)
+![bg opacity:.3](https://iiif.eluxemburgensia.lu/image/iiif/2/ark%3A70795%2Fc5zqn373f0%2Fpages%2F1/full/1000,/0/default.jpg)
 
 ## <!-- fit --> Les images sont des vecteurs d'information fondamentaux
 
 <!-- 
 
-Female Figurine, Chupicuaro, 500/300 av. J.-C. ; Vision of Saint Gregory, artiste inconnu ; Iyo Province: Saijo, Utagawa Hiroshige, 1855. Art Institute of Chicago, toutes servies en IIIF.
+Quatre images, quatre institutions, toutes servies en IIIF :
+- Vincent van Gogh, Portrait de Joseph Roulin, J. Paul Getty Museum : https://www.getty.edu/art/collection/object/103QZR
+- Basel, Universitätsbibliothek, UBH Rb 1982, via Books as Data : https://n2t.net/ark:24630/gbp1119495675p0.de
+- PB 3 Papyri, Fondation Martin Bodmer, via BodmerLab (UNIGE) : https://bodmerlab.unige.ch/fr/constellations/papyri/barcode/1072205288
+- De Letzeburger, nº 1 (05.05.1872), p. 1, numérisé par la Bibliothèque nationale du Luxembourg : https://persist.lu/ark:70795/c5zqn373f0/pages/1
 
 -->
 
@@ -593,6 +598,7 @@ pre { white-space: pre-wrap; }
     "format": "application/xml",
     "label": "METS"
   },
+  "service": [{ "profile": "http://iiif.io/api/search/1/search", "label": "Search within this manifest" }],
   ...
 }
 ```
@@ -615,7 +621,7 @@ Extrait simplifié. À commenter :
 - label et metadata : des paires libellé/valeur pour l'affichage, ici en allemand.
 - L'autrice est une chaîne de caractères, pas un lien vers une autorité (GND, Wikidata) : la visionneuse ne « sait » pas qui est Isabelle Kaiser.
 - seeAlso renvoie vers une notice METS lisible par une machine.
-- Retiré de l'extrait : le Manifest annonce aussi un service de recherche plein texte (Content Search API 1, « Search within this manifest »), mais il ne fonctionne pas. Déclarer un service ne suffit pas, encore faut-il qu'il réponde.
+- service : le Manifest annonce un service de recherche plein texte (Content Search API 1.0), mais il ne fonctionne pas (en orange dans le schéma). Déclarer un service ne suffit pas, encore faut-il qu'il réponde.
 - Aucune propriété license : les conditions d'utilisation ne sont pas exprimées de manière lisible par une machine (on y revient dans la partie droits).
 
 -->
@@ -1402,7 +1408,7 @@ Cas observé sur e-newspaperarchives.ch. Montre que l'interopérabilité dépend
 <!-- _header: " "  -->
 <!-- _footer: " "  -->
 
-## 7. Cet après-midi
+## 7. Synthèse et suite
 
 ---
 
