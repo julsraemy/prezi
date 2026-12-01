@@ -1036,6 +1036,70 @@ IIIF lui-même réutilise le Web Annotation Data Model : dans un Manifest, l'ima
 
 ---
 
+# Preuve de concept LOUD : un album, plusieurs couches
+
+<div style="display: flex; gap: 28px; align-items: center;">
+<div style="flex: 1.35; text-align: center;">
+  <video controls loop style="width: 100%; height: auto;">
+    <source src="https://julsraemy.ch/prezi/assets/mirador-album-layers.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+</div>
+<div style="flex: 1; font-size: 68%;">
+
+**Album 31** (SGV_10A_00031), famille Kreis, 1926-1928, Fonds photographique de l'Anthropologie culturelle suisse (ACS), Bâle
+
+- Une page, plusieurs **états** : avec ou sans papier de protection (_mit Schutz_), avec une photographie volante (_mit Zusatz_)
+- Un seul `Canvas` par page, les captures en **`Choice`** : 86 Canvases, dont 40 avec plusieurs couches
+- Images servies par deux serveurs (Memobase en Image API 2.1, hostiiing en 3.0) dans le même Manifest
+
+</div>
+</div>
+
+<div style="font-size: 55%;">
+
+Manifest IIIF : https://julsraemy.ch/hostiiing/manifests/SGV_10A_00031_layers.json | [Cornut & Raemy 2026]
+
+</div>
+
+<!-- 
+
+Une preuve de concept issue du projet PIA. Dans l'archive, l'album est décrit en « album → page → photographie », avec une image par page. Mais une page n'est pas une seule chose : on peut abaisser ou relever le papier de protection, et certaines photographies sont volantes. Le Manifest « layers » garde tous ces états sur un même Canvas grâce au Choice de l'API Presentation : dans Mirador, on passe d'une couche à l'autre (vidéo, page 5 : quatre états).
+
+Au passage, l'interopérabilité à l'œuvre : la capture par défaut vient de Memobase en Image API 2.1, les variantes d'un autre serveur en 3.0, et le Choice les combine sans difficulté.
+
+-->
+
+---
+
+# Preuve de concept LOUD : IIIF ↔ Linked Art
+
+![center w:1050](https://julsraemy.ch/prezi/assets/euromed2026/iiif-photoalbum-workflow.svg)
+
+<div style="font-size: 68%;">
+
+- **IIIF → Linked Art** : le `seeAlso` du Manifest pointe vers la [description Linked Art de l'album](https://julsraemy.ch/hostiiing/objects/SGV_10A_00031.json) (`HumanMadeObject`, classé « photo album » dans le Getty AAT, produit entre 1926 et 1928)
+- **Linked Art → IIIF** : la description renvoie par `subject_of` aux **trois Manifests** de l'album (images individuelles, pages, couches)
+- Un tableur rempli par les curateur·rice·s suffit ; le reste est généré et validé à chaque modification
+
+</div>
+
+<div style="font-size: 55%;">
+
+Outil : [iiif-photoalbum](https://github.com/Participatory-Image-Archives/iiif-photoalbum) [Raemy 2026b], construit avec [iiif-prezi3](https://iiif-prezi.github.io/iiif-prezi3/)
+
+</div>
+
+<!-- 
+
+Comment produire ce genre de Manifest sans tout écrire à la main ? La partie humaine : les curateur·rice·s indiquent dans un tableur quelles images sont des couches d'une même page. La partie automatisée, à chaque modification : l'outil trouve chaque image, lit sa taille, vérifie que les couches concordent, produit trois Manifests par album et, en option, une description Linked Art, puis valide le tout (validateur IIIF, réponse de chaque image). Enfin, la publication sous des URL stables, lisibles dans n'importe quelle visionneuse IIIF.
+
+C'est exactement le motif des diapos précédentes, mais sur des données réelles : seeAlso dans un sens, subject_of dans l'autre. Deux API différentes, reliées dans les deux sens.
+
+-->
+
+---
+
  ![bg opacity:.14](https://iiif.dasch.swiss/0812/5fZk9n63llU-v6bWewMrtCz.jpx/full/max/0/default.jpg)
 
 <!-- _backgroundColor: #465B64  -->
@@ -1422,69 +1486,6 @@ Deux liens réciproques : IIIF pour voir, Linked Art pour décrire. C'est le cœ
 
 ---
 
-# Preuve de concept LOUD : un album, plusieurs couches
-
-<div style="display: flex; gap: 28px; align-items: center;">
-<div style="flex: 1.35; text-align: center;">
-  <video controls loop style="width: 100%; height: auto;">
-    <source src="https://julsraemy.ch/prezi/assets/mirador-album-layers.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-</div>
-<div style="flex: 1; font-size: 68%;">
-
-**Album 31** (SGV_10A_00031), famille Kreis, 1926-1928, Fonds photographique de l'Anthropologie culturelle suisse (ACS), Bâle
-
-- Une page, plusieurs **états** : avec ou sans papier de protection (_mit Schutz_), avec une photographie volante (_mit Zusatz_)
-- Un seul `Canvas` par page, les captures en **`Choice`** : 86 Canvases, dont 40 avec plusieurs couches
-- Images servies par deux serveurs (Memobase en Image API 2.1, hostiiing en 3.0) dans le même Manifest
-
-</div>
-</div>
-
-<div style="font-size: 55%;">
-
-Manifest IIIF : https://julsraemy.ch/hostiiing/manifests/SGV_10A_00031_layers.json | [Cornut & Raemy 2026]
-
-</div>
-
-<!-- 
-
-Une preuve de concept issue du projet PIA. Dans l'archive, l'album est décrit en « album → page → photographie », avec une image par page. Mais une page n'est pas une seule chose : on peut abaisser ou relever le papier de protection, et certaines photographies sont volantes. Le Manifest « layers » garde tous ces états sur un même Canvas grâce au Choice de l'API Presentation : dans Mirador, on passe d'une couche à l'autre (vidéo, page 5 : quatre états).
-
-Au passage, l'interopérabilité à l'œuvre : la capture par défaut vient de Memobase en Image API 2.1, les variantes d'un autre serveur en 3.0, et le Choice les combine sans difficulté.
-
--->
-
----
-
-# Preuve de concept LOUD : IIIF ↔ Linked Art
-
-![center w:1050](https://julsraemy.ch/prezi/assets/euromed2026/iiif-photoalbum-workflow.svg)
-
-<div style="font-size: 68%;">
-
-- **IIIF → Linked Art** : le `seeAlso` du Manifest pointe vers la [description Linked Art de l'album](https://julsraemy.ch/hostiiing/objects/SGV_10A_00031.json) (`HumanMadeObject`, classé « photo album » dans le Getty AAT, produit entre 1926 et 1928)
-- **Linked Art → IIIF** : la description renvoie par `subject_of` aux **trois Manifests** de l'album (images individuelles, pages, couches)
-- Un tableur rempli par les curateur·rice·s suffit ; le reste est généré et validé à chaque modification
-
-</div>
-
-<div style="font-size: 55%;">
-
-Outil : [iiif-photoalbum](https://github.com/Participatory-Image-Archives/iiif-photoalbum) [Raemy 2026b], construit avec [iiif-prezi3](https://iiif-prezi.github.io/iiif-prezi3/)
-
-</div>
-
-<!-- 
-
-Comment produire ce genre de Manifest sans tout écrire à la main ? La partie humaine : les curateur·rice·s indiquent dans un tableur quelles images sont des couches d'une même page. La partie automatisée, à chaque modification : l'outil trouve chaque image, lit sa taille, vérifie que les couches concordent, produit trois Manifests par album et, en option, une description Linked Art, puis valide le tout (validateur IIIF, réponse de chaque image). Enfin, la publication sous des URL stables, lisibles dans n'importe quelle visionneuse IIIF.
-
-C'est exactement le motif des diapos précédentes, mais sur des données réelles : seeAlso dans un sens, subject_of dans l'autre. Deux API différentes, reliées dans les deux sens.
-
--->
-
----
 
 # LUX : Yale Collections Discovery
 
