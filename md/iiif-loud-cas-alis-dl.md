@@ -291,17 +291,12 @@ Manifest IIIF : https://ddmal.ca/IIIF-AV-player/samples/Chopin_Etude_Op_10_No_9_
 </div>
 </div>
 
-<div style="font-size: 80%;">
+<div style="font-size: 75%;">
 
-Il s'agit d'une liste non exhaustive. Le rapport ci-dessous donne un aperçu plus large. A noter que d'autres implémentations de IIIF existent en Suisse, mais ne sont pas (entièrement) compatibles avec les spécifications.
-
-</div>
-
-<div style="font-size: 50%;">
-
-Raemy, J. A. (2026). _IIIF in Switzerland: A landscape of compatible platforms and engaged institutions_ [Report]. University of Bern. <https://doi.org/10.5281/zenodo.23242983>
+Il s'agit d'une liste non exhaustive. Le rapport _IIIF in Switzerland_ donne un aperçu plus large [Raemy 2026]. A noter que d'autres implémentations de IIIF existent en Suisse, mais ne sont pas (entièrement) compatibles avec les spécifications.
 
 </div>
+
 
 <!-- 
 
@@ -1433,7 +1428,7 @@ Rappel de l'organisation : 15 min d'échauffement collectif (1 et 2), puis 60 mi
 
 # Bibliographie
 
-<div style="font-size: 48%;">
+<div style="font-size: 45%;">
 
 Cornut, M., Raemy, J. A., & Spiess, F. (2023). Annotations as Knowledge Practices in Image Archives: Application of Linked Open Usable Data and Machine Learning. *Journal on Computing and Cultural Heritage*, *16*(4), 1–19. https://doi.org/10.1145/3625301
 
@@ -1444,6 +1439,8 @@ Mazzone, J. (2006). Copyfraud. *New York University Law Review*, *81*(3), 1026�
 Metcalfe Hurst, E. (2023). LUX: Yale Collections Discovery. *ARLIS/NA Multimedia & Technology Reviews*, *2023*(4), 1–4. https://doi.org/10.17613/3hy1-pv45
 
 Raemy, J. A. (2024). *Linked Open Usable Data for Cultural Heritage: Perspectives on Community Practices and Semantic Interoperability* [Doctoral Thesis, University of Basel]. https://hdl.handle.net/20.500.14716/148352
+
+Raemy, J. A. (2026). _IIIF in Switzerland: A landscape of compatible platforms and engaged institutions_ [Report]. University of Bern. <https://doi.org/10.5281/zenodo.23242983>
 
 Raemy, J. A., Gray, T., Collinson, A., & Page, K. R. (2023, July 12). *Enabling Participatory Data Perspectives for Image Archives through a Linked Art Workflow* (Poster). Digital Humanities 2023, Graz, Austria. https://doi.org/10.5281/zenodo.7878358
 
