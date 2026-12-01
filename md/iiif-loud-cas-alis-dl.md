@@ -426,6 +426,7 @@ _plateformes mutualisées_
 - [e-periodica](https://www.e-periodica.ch/)
 - [Fragmentarium](https://fragmentarium.ms/)
 - [ZentralGut](https://zentralgut.ch/)
+- [Books as Data](https://books-as-data.ch/)
 
 _institutions_
 - [Bibliothèque de Genève - Manuscrits et archives privées](https://archives.bge-geneve.ch)
@@ -459,7 +460,6 @@ _institutions_
 - [DaSCH](https://www.dasch.swiss)
 - [PARC](https://www.parc-portal.org/) (Université de Bâle)
 - [Hedera](https://hedera.unige.ch/) (Université de Genève)
-- [Books as Data](https://books-as-data.ch/)
 
 </div>
 </div>
