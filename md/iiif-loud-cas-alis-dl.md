@@ -1499,13 +1499,21 @@ Snydman, S., Sanderson, R., & Cramer, T. (2015). The International Image Interop
 
 # Crédits photographiques
 
-<div style="font-size: 62%;">
+<div style="font-size: 52%;">
 
 Kaiser, Isabelle. _Sous les étoiles : poésies_. Genève : H. Georg, 1890. Zentralbibliothek Zürich, CFM K 955. e-rara. https://doi.org/10.3931/e-rara-139152 (domaine public)
 
-_Tableau des courses postales de l'administration des postes de la Confédération suisse / Kurs-Karte der schweizerischen Postverwaltung_. 1851. Archives PTT, P-38-2-1851-08. https://iiif.ptt-archiv.ch/iiif/3/P-38-2-1851-08.jp2/info.json
+Postverwaltung Generaldirektion. _Tableau des courses postales de l'administration des postes de la Confédération suisse / Kurs-Karte der schweizerischen Postverwaltung_ (postes, chemins de fer, bateaux à vapeur). Août 1851. Archives PTT, P-38-2-1851-08. https://mfk.rechercheonline.ch/pttarchiv:188028 (hors délai de protection)
 
-Images du [Fonds photographique de l'Anthropologie culturelle suisse (ACS)](https://www.ekws.ch/), anciennement _Société suisse des traditions populaires_, à Bâle. Licence : CC BY-NC 4.0 [![w:60](https://julsraemy.ch/prezi/assets/cc-by-nc.svg)](https://creativecommons.org/licenses/by-nc/4.0/)
+Images de la diapositive « Les images sont des vecteurs d'information fondamentaux » (domaine public) :
+
+- Van Gogh, Vincent. _Portrait of Joseph Roulin_. J. Paul Getty Museum, Los Angeles. https://www.getty.edu/art/collection/object/103QZR
+- Basel, Universitätsbibliothek, UBH Rb 1982. Books as Data. https://n2t.net/ark:24630/gbp1119495675p0.de
+- PB 3 Papyri. BodmerLab, Université de Genève. https://bodmerlab.unige.ch/fr/constellations/papyri/barcode/1072205288
+- _De Letzeburger_, nº 1 (05.05.1872), p. 1. Numérisé par la Bibliothèque nationale du Luxembourg. https://persist.lu/ark:70795/c5zqn373f0/pages/1
+
+
+Images du [Fonds photographique de l'Anthropologie culturelle suisse (ACS)](https://www.ekws.ch/), anciennement _Société suisse des traditions populaires_ (SSTP), à Bâle. Licence : CC BY-NC 4.0
 
 - Brunner, Ernst. [Blick auf das Spalentor]. Basel, 1938. SGV_12N_00115. https://ark.dasch.swiss/ark:/72163/1/0812/6mo320CeXUqvWftaKoKPWws
 - Brunner, Ernst. [Ringtanz während der Masüras auf der Alp Sura]. Guarda, 1939. SGV_12N_08589. https://ark.dasch.swiss/ark:/72163/1/0812/T6ITgGbkVomteyknedSDsA7
