@@ -203,9 +203,10 @@ IIIF est une suite de standards ouverts et gratuits, pas un produit : n'importe 
 
 ![center w:800](https://julsraemy.ch/prezi/assets/iiif_deepzoom.gif)
 
-<div style="font-size: 60%;">
+<div style="font-size: 50%;">
 
 近江國絵圖 (Ōmi Kuni-ezu). 1837. 1 carte en couleur, 345 × 504 cm, échelle 1:21 600. Stanford University Libraries. https://purl.stanford.edu/hs631zg4177
+Manifest IIIF : https://purl.stanford.edu/hs631zg4177/iiif/manifest
 
 </div>
 
@@ -221,7 +222,7 @@ Carte de la province d'Ōmi (actuelle préfecture de Shiga), 1837 : plus de 3 m�
 
 ![center](https://julsraemy.ch/prezi/assets/compare.gif)
 
-<div style="font-size: 60%;">
+<div style="font-size: 50%;">
 
 Lettre des Alexander Hamilton Papers (6 septembre 1780), Library of Congress
 
@@ -239,7 +240,7 @@ Ce que vous ferez cet après-midi dans Mirador avec les ressources trouvées aut
 
 ![center w:600](https://julsraemy.ch/prezi/assets/biblissima-demo.gif)
 
-<div style="font-size: 60%;">
+<div style="font-size: 50%;">
 
 Démo de reconstitution virtuelle du manuscrit 5 de Châteauroux. https://demos.biblissima.fr/chateauroux/demo/
 Manifest IIIF : https://iiif.biblissima.fr/chateauroux/B360446201_MS0005/manifest.json
@@ -252,7 +253,7 @@ Manifest IIIF : https://iiif.biblissima.fr/chateauroux/B360446201_MS0005/manifes
 
 ![center](https://julsraemy.ch/prezi/assets/content-search.gif)
 
-<div style="font-size: 60%;">
+<div style="font-size: 50%;">
 
 Franks, Kendal; Royal College of Surgeons of England. 1883. _The Germ Theory_. Wellcome Library. https://wellcomecollection.org/works/fcvqahh3
 Manifest IIIF : https://iiif.wellcomecollection.org/presentation/v2/b22458876
@@ -265,7 +266,7 @@ Manifest IIIF : https://iiif.wellcomecollection.org/presentation/v2/b22458876
 
 ![center w:640](https://julsraemy.ch/prezi/assets/crowdsourcing-nlw.gif)
 
-<div style="font-size: 60%;">
+<div style="font-size: 50%;">
 
 Projet Torf de la Bibliothèque nationale du pays de Galles, réalisé avec la plateforme Madoc de Digirati
 
@@ -283,7 +284,7 @@ Crowdsourcing : le public identifie des personnes, des lieux ou des objets sur d
 
 ![center w:600](https://julsraemy.ch/prezi/assets/storiiies.gif)
 
-<div style="font-size: 60%;">
+<div style="font-size: 50%;">
 
 Storiiies, Cogapp : https://www.cogapp.com/r-d/storiiies
 
@@ -301,7 +302,7 @@ Storytelling : guider le public à travers une image par une suite d'annotations
 
 ![center w:680](https://julsraemy.ch/prezi/assets/Leiden_curtain_viewer.gif)
 
-<div style="font-size: 60%;">
+<div style="font-size: 50%;">
 
 The Leiden Collection, Curtain Viewer : https://www.theleidencollection.com/viewer/david-and-uriah/
 Manifest IIIF : https://www.theleidencollection.com/iiif/presentation/v2/2568/manifest/
@@ -339,7 +340,7 @@ IIIF décrit aussi l'audio et la vidéo (depuis la version 3.0 de l'API Presenta
 
 ![center w:700](https://iiif.io/assets/uploads/ddmal_section.gif)
 
-<div style="font-size: 60%;">
+<div style="font-size: 50%;">
 
 Démo IIIF AV Player de l'Université McGill
 Manifest IIIF : https://ddmal.ca/IIIF-AV-player/samples/Chopin_Etude_Op_10_No_9_vid/manifest_chopin_etude_vid_multicanvas.json
@@ -358,7 +359,7 @@ Une interprétation filmée d'une étude de Chopin, synchronisée avec sa partit
 
 ![center w:780](https://julsraemy.ch/prezi/assets/12sunsets.gif)
 
-<div style="font-size: 60%;">
+<div style="font-size: 50%;">
 
 12 Sunsets, les photographies de Sunset Boulevard par Ed Ruscha (Getty Research Institute) : https://12sunsets.getty.edu/
 
