@@ -866,7 +866,7 @@ Le Manifest Kaiser contient 168 Canvases et une structure de Ranges : c'est ce q
 
 <div style="font-size: 75%;">
 
-e-rara expose encore la version 2.1 de l'API Presentation. La plupart des clients (visionneuses et lecteurs) récents lisent la 2.1 et la 3.0, certains comprennent déjà la version 4.0 (cf. https://iiif.io/api/cookbook/recipe/matrix/). 
+e-rara expose encore la version 2.1 de l'API Presentation. La plupart des clients (visionneuses et lecteurs) récents lisent la 2.1 et la 3.0 ; certains comprennent déjà la version 4.0 (cf. https://iiif.io/api/cookbook/recipe/matrix/). 
 
 </div>
 
