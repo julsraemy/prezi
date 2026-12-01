@@ -161,28 +161,41 @@ Chaque institution a longtemps développé sa propre visionneuse, son propre for
 
 ---
 
-# La solution : _Triple-eye-eff_
+# La solution : IIIF
 
-<div style="display: flex; justify-content: center; align-items: center; gap: 20px; width: 100%;">
-    <div style="text-align: center; width: 40%;">
-        <img src="https://julsraemy.ch/prezi/assets/IIIF-logo-500w.png" alt="Logo IIIF" style="width: 90%; height: auto;">
-        <div style="font-size: 60%;">
-            <a href="https://iiif.io" target="_blank">https://iiif.io</a>
-        </div>
-    </div>
-    <div style="text-align: center; width: 60%;">
-        <img src="https://iiif.io/assets/images/heroes/event_2.webp" alt="Participant·e·s de la conférence annuelle IIIF à Göttingen (2019)" style="width:90%; max-width:600px; height:auto;">
-        <div style="font-size: 60%;"> 
-            Conférence annuelle IIIF à Göttingen (2019)
-        </div>
-    </div>
-</div>
+<div style="display: flex; gap: 22px; align-items: center;">
+<div style="flex: 1.15;">
 
-<div style="font-size: 80%;">
+**International Image Interoperability Framework**
+https://iiif.io | _prononcé « triple-eye-eff »_
 
-Une suite de **spécifications ouvertes** et une **communauté mondiale** (bibliothèques, archives, musées, universités, entreprises) depuis 2011 [Snydman et al. 2015]
+- **Un modèle** pour présenter et annoter des objets numériques.
+
+- **Une communauté mondiale** qui développe des API partagées, les implémente dans des logiciels et expose des contenus interopérables sur le web.
+
+<div style="font-size: 65%;">
+
+Né en 2011 d'une initiative d'institutions académiques et patrimoniales, dont Oxford, Stanford et la British Library [Snydman et al. 2015]. 
 
 </div>
+
+</div>
+<div style="flex: 1; text-align: center;">
+<img src="https://julsraemy.ch/prezi/assets/IIIF-logo-500w.png" alt="Logo IIIF" style="width: 100px; height: 100px; display: block; margin: 0 auto 14px;">
+<img src="https://iiif.io/assets/images/heroes/event_2.webp" alt="Participant·e·s de la conférence annuelle IIIF à Göttingen (2019)" style="max-width: 100%; max-height: 360px; border-radius: 12px;">
+<div style="font-size: 65%;">
+
+Conférence annuelle IIIF à Göttingen (2019)
+
+</div>
+</div>
+</div>
+
+<!-- 
+
+IIIF est une suite de standards ouverts et gratuits, pas un produit : n'importe qui peut les implémenter. Un consortium soutient la communauté (bibliothèques, archives, musées, universités, entreprises).
+
+-->
 
 ---
 
