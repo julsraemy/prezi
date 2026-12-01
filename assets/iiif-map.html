@@ -6,12 +6,13 @@
 <title>IIIF Around the World</title>
 <!-- Map of IIIF adopters, museums and consortium members for embedding in the decks.
      Data: assets/iiif-map.geojson, built by scripts/iiif-map-data.py from the
-     IIIF community map (https://bit.ly/iiifmap). Light basemap by CARTO. -->
+     IIIF community map (https://bit.ly/iiifmap). Basemap: Natural Earth 1:110m countries
+     (public domain), assets/world-countries-110m.geojson, drawn locally: no tile service. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <style>
   html, body, #map { height: 100%; margin: 0; }
-  body { background: #f4f4f2; font: 14px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  #map { background: #f4f4f2; }
+  body { background: #eef2f5; font: 14px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #map { background: #eef2f5; }
   .legend { background: rgba(255,255,255,.92); padding: 8px 12px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.2); color: #222; }
   .legend div { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
   .dot { display: inline-block; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
@@ -34,11 +35,16 @@
     };
     var ORDER = ["adopter", "museum", "associate", "member"];  // drawn bottom to top
 
-    var map = L.map(el, { scrollWheelZoom: false, worldCopyJump: true, minZoom: 1 }).setView([30, 5], 2);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-      subdomains: "abcd", maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-    }).addTo(map);
+    var map = L.map(el, { scrollWheelZoom: false, minZoom: 1, maxZoom: 7, zoomSnap: 0.25,
+                          maxBounds: [[-70, -200], [85, 200]], maxBoundsViscosity: 1 });
+    map.fitBounds([[-45, -130], [70, 155]]);
+    map.attributionControl.setPrefix(false);
+    map.attributionControl.addAttribution('Basemap: <a href="https://www.naturalearthdata.com/">Natural Earth</a>');
+
+    fetch("world-countries-110m.geojson").then(function (r) { return r.json(); }).then(function (world) {
+      L.geoJSON(world, { interactive: false,
+        style: { fillColor: "#d9dde1", fillOpacity: 1, color: "#ffffff", weight: 0.8 } }).addTo(map).bringToBack();
+    }).catch(function () {});
 
     var legend = L.control({ position: "bottomleft" });
     legend.onAdd = function () {
