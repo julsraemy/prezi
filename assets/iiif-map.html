@@ -7,7 +7,8 @@
 <!-- Map of IIIF adopters, museums and consortium members for embedding in the decks.
      Data: assets/iiif-map.geojson, built by scripts/iiif-map-data.py from the
      IIIF community map (https://bit.ly/iiifmap) and the IIIF Consortium members page.
-     Basemap: Natural Earth 1:110m countries (public domain), assets/world-countries-110m.geojson.
+     Basemap: Natural Earth countries (public domain): 1:110m drawn first (assets/world-countries-110m.geojson),
+     then replaced by 1:50m once loaded (assets/world-countries-50m.geojson).
      Equal Earth projection (D3), drawn locally: no tile service. -->
 <style>
   html, body { height: 100%; margin: 0; }
@@ -70,21 +71,34 @@
       var path = d3.geoPath(projection);
 
       g.append("path").attr("class", "sphere").attr("d", path({ type: "Sphere" }));
-      g.append("g").selectAll("path").data(world.features).join("path").attr("class", "country").attr("d", path);
+      var countries = g.append("g");
+      function drawCountries(w) {
+        countries.selectAll("path").data(w.features).join("path").attr("class", "country").attr("d", path);
+      }
+      drawCountries(world);
+      d3.json("world-countries-50m.geojson").then(drawCountries).catch(function () {});
 
       var nodes = data.features.map(function (f) {
         var p = projection(f.geometry.coordinates);
         return { name: f.properties.name, cat: f.properties.category, x: p[0], y: p[1], x0: p[0], y0: p[1] };
       });
 
-      // Consortium members sharing a city (e.g. Kakadu Software and Systemik Solutions in Sydney)
-      // are nudged apart so that none hides another; other points keep their exact position.
+      // Consortium members that overlap on screen (e.g. Kakadu Software and Systemik Solutions
+      // in Sydney) are nudged apart so that none hides another. The nudge is computed in screen
+      // pixels for the current zoom level: zooming in brings every point back to its true
+      // position unless it still overlaps another (same street). Other points never move.
       var consortium = nodes.filter(function (n) { return n.cat === "member" || n.cat === "associate"; });
-      d3.forceSimulation(consortium)
-        .force("x", d3.forceX(function (n) { return n.x0; }).strength(0.4))
-        .force("y", d3.forceY(function (n) { return n.y0; }).strength(0.4))
-        .force("collide", d3.forceCollide(R * 0.6))
-        .stop().tick(120);
+      var sim = d3.forceSimulation().stop();
+      function layout(k) {
+        consortium.forEach(function (n) { n.x = n.x0 * k; n.y = n.y0 * k; n.vx = 0; n.vy = 0; });
+        sim.nodes(consortium)
+          .force("x", d3.forceX(function (n) { return n.x0 * k; }).strength(0.4))
+          .force("y", d3.forceY(function (n) { return n.y0 * k; }).strength(0.4))
+          .force("collide", d3.forceCollide(R * 0.6))
+          .alpha(1).tick(120);
+        consortium.forEach(function (n) { n.x /= k; n.y /= k; });
+      }
+      layout(1);
 
       var dots = g.append("g");
       ORDER.forEach(function (cat) {
@@ -99,11 +113,18 @@
       });
 
       // Zoom: drag to pan, double-click or buttons to zoom; the wheel is left to the slides.
-      var zoom = d3.zoom().scaleExtent([1, 10]).translateExtent([[0, 0], [W, H]])
+      var lastK = 1;
+      var zoom = d3.zoom().scaleExtent([1, 80]).translateExtent([[0, 0], [W, H]])
         .filter(function (ev) { return ev.type !== "wheel" && !ev.button; })
         .on("zoom", function (ev) {
+          var k = ev.transform.k;
           g.attr("transform", ev.transform);
-          dots.selectAll("circle").attr("r", R / ev.transform.k);
+          var circles = dots.selectAll("circle").attr("r", R / k);
+          if (k !== lastK) {
+            lastK = k;
+            layout(k);
+            circles.attr("cx", function (n) { return n.x; }).attr("cy", function (n) { return n.y; });
+          }
         });
       svg.call(zoom);
       document.getElementById("zin").onclick = function () { svg.transition().duration(300).call(zoom.scaleBy, 1.8); };

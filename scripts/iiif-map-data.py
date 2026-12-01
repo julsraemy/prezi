@@ -1,105 +1,139 @@
 """Build assets/iiif-map.geojson for assets/iiif-map.html.
 
-Points come from the IIIF community map (https://bit.ly/iiifmap, Google My Maps,
-"IIIF Implementations and Consortium Map"). Adopters and museums carry
-coordinates in the KML export. Consortium members come from the members page
-of iiif.io (the KML's member folders are outdated) and are placed at city level
-from the table below.
+Points come from two sources:
+- IIIF adopters and museums: the IIIF community map (https://bit.ly/iiifmap,
+  Google My Maps, "IIIF Implementations and Consortium Map"), whose KML export
+  carries coordinates.
+- IIIF Consortium members: the members page of iiif.io (the KML's member
+  folders are outdated). Each member is matched to a Wikidata item; its
+  coordinates (P625, preferred rank first) are fetched at build time. When the
+  member's own item has no coordinates, a related item that does is used
+  (e.g. the library building, or the parent university). Members without any
+  Wikidata coordinates fall back to a manual position (city or street level).
 
 Usage: python3 scripts/iiif-map-data.py assets/iiif-map.geojson
 """
 import json
 import sys
+import time
+import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
 KML = "https://www.google.com/maps/d/kml?mid=1faJRKJpj2Vau__RDwt8af040x0GTVozp&forcekml=1"
 K = "{http://www.opengis.net/kml/2.2}"
+UA = {"User-Agent": "slides-map-builder/1.0"}
 
 # IIIF Consortium members as listed on https://iiif.io/community/consortium/members/
-# (73 members, checked December 2026), with city-level coordinates (lat, lon).
-# None = location unknown, not drawn.
+# (73 members, checked December 2026).
+# name: (Wikidata item, item that carries the coordinates or None, manual (lat, lon) or None)
 MEMBERS = {
     "member": {  # Champion and Full Members
-        "Stanford University": (37.427, -122.170),
-        "Wellcome Trust": (51.525, -0.134),
-        "Yale University": (41.316, -72.922),
-        "Bayerische Staatsbibliothek": (48.147, 11.580),
-        "Bibliothèque nationale de France": (48.834, 2.376),
-        "British Library": (51.530, -0.127),
-        "Chinese University of Hong Kong": (22.419, 114.207),
-        "Cornell University": (42.447, -76.483),
-        "DaSCH (University of Basel)": (47.558, 7.583),
-        "Europeana": (52.080, 4.310),
-        "French Ministry of Culture": (48.863, 2.336),
-        "J. Paul Getty Trust": (34.078, -118.474),
-        "Ghent University": (51.044, 3.725),
-        "Harvard University": (42.374, -71.117),
-        "Indiana University": (39.168, -86.523),
-        "ITHAKA": (40.741, -74.000),
-        "Jisc": (51.454, -2.588),
-        "Johns Hopkins University": (39.329, -76.620),
-        "Kakadu Software": (-33.869, 151.209),
-        "Leiden University": (52.157, 4.485),
-        "National Gallery of Art": (38.891, -77.020),
-        "National Library of Norway": (59.917, 10.727),
-        "National Library of Finland": (60.170, 24.950),
-        "National Library of the Netherlands": (52.081, 4.327),
-        "National Library of Poland": (52.213, 21.005),
-        "National Library of Wales": (52.414, -4.070),
-        "New York Public Library": (40.753, -73.982),
-        "New York University Libraries": (40.729, -73.997),
-        "NC State University Libraries": (35.785, -78.682),
-        "Boston Public Library and Norman B. Leventhal Map & Education Center": (42.349, -71.078),
-        "Northwestern University Libraries": (42.056, -87.675),
-        "OCLC": (40.099, -83.114),
-        "Ohio State University": (40.007, -83.030),
-        "Pennsylvania State University Libraries": (40.798, -77.860),
-        "Princeton University Library": (40.343, -74.651),
-        "Smithsonian Institution": (38.889, -77.026),
-        "Texas A&M Libraries": (30.618, -96.336),
-        "TU Delft": (52.002, 4.373),
-        "University of California, Los Angeles": (34.069, -118.445),
-        "University of Edinburgh": (55.944, -3.189),
-        "University of Leeds": (53.807, -1.553),
-        "University of Michigan": (42.278, -83.738),
-        "University of Notre Dame": (41.703, -86.239),
-        "University of Oxford (Bodleian Library)": (51.754, -1.254),
-        "University of Toronto": (43.663, -79.396),
-        "Vatican Library": (41.904, 12.454),
-        "Vanderbilt University Libraries": (36.145, -86.803),
+        "Stanford University": ("Q41506", None, None),
+        "Wellcome Trust": ("Q326276", "Q7981191", None),  # Wellcome Collection, Euston Road
+        "Yale University": ("Q49112", None, None),
+        "Bayerische Staatsbibliothek": ("Q256507", None, None),
+        "Bibliothèque nationale de France": ("Q193563", None, None),
+        "British Library": ("Q23308", None, None),
+        "Chinese University of Hong Kong": ("Q15570", None, None),
+        "Cornell University": ("Q49115", None, None),
+        "DaSCH (University of Basel)": (None, None, (47.558, 7.583)),
+        "Europeana": ("Q20875125", None, (52.0817, 4.3275)),  # office in the KB building, The Hague
+        "French Ministry of Culture": ("Q384602", None, None),
+        "J. Paul Getty Trust": ("Q2919540", None, None),
+        "Ghent University": ("Q1137665", "Q611001", None),  # Ghent University Library (Book Tower)
+        "Harvard University": ("Q13371", None, None),
+        "Indiana University": ("Q1079140", None, None),  # Bloomington campus
+        "ITHAKA": ("Q6094538", None, None),
+        "Jisc": ("Q6269240", None, (51.4496, -2.5868)),  # Bristol
+        "Johns Hopkins University": ("Q193727", None, None),
+        "Kakadu Software": (None, None, (-33.869, 151.209)),  # Sydney
+        "Leiden University": ("Q156598", None, None),
+        "National Gallery of Art": ("Q214867", None, None),
+        "National Library of Norway": ("Q924551", None, None),
+        "National Library of Finland": ("Q420747", None, None),
+        "National Library of the Netherlands": ("Q1526131", None, None),
+        "National Library of Poland": ("Q856423", None, None),
+        "National Library of Wales": ("Q666063", None, None),
+        "New York Public Library": ("Q219555", "Q7013887", None),  # Main Branch
+        "New York University Libraries": ("Q22094776", "Q3051566", None),  # Bobst Library
+        "NC State University Libraries": ("Q5203611", None, None),  # D. H. Hill Jr. Library
+        "Boston Public Library and Norman B. Leventhal Map & Education Center": ("Q894583", "Q7051939", None),
+        "Northwestern University Libraries": ("Q615670", None, None),
+        "OCLC": ("Q190593", None, (40.099, -83.114)),  # Dublin, Ohio
+        "Ohio State University": ("Q309331", None, None),
+        "Pennsylvania State University Libraries": ("Q7164203", None, None),
+        "Princeton University Library": ("Q3297681", None, None),
+        "Smithsonian Institution": ("Q131626", None, None),
+        "Texas A&M Libraries": ("Q7707473", "Q49212", None),  # Texas A&M University
+        "TU Delft": ("Q752663", None, None),
+        "University of California, Los Angeles": ("Q174710", None, None),
+        "University of Edinburgh": ("Q160302", None, None),
+        "University of Leeds": ("Q503424", "Q24568958", None),  # University of Leeds Libraries
+        "University of Michigan": ("Q230492", None, None),
+        "University of Notre Dame": ("Q178848", None, None),
+        "University of Oxford (Bodleian Library)": ("Q82133", None, None),
+        "University of Toronto": ("Q180865", None, None),
+        "Vatican Library": ("Q213678", None, None),
+        "Vanderbilt University Libraries": ("Q16849893", None, None),
     },
     "associate": {
-        "4Science": (45.464, 9.190),
-        "Cambridge University": (52.204, 0.119),
-        "Canadian Research Knowledge Network": (45.421, -75.697),
-        "Dartmouth College": (43.703, -72.289),
-        "DB Seret": (41.903, 12.496),
-        "Folger Shakespeare Library": (38.889, -77.003),
-        "Göttingen State and University Library": (51.539, 9.935),
-        "The Huntington Library, Art Museum, and Botanical Gardens": (34.129, -118.114),
-        "Kyoto University Library Network": (35.026, 135.781),
-        "LYRASIS": (39.952, -75.165),
-        "MediaLibraryOnLine (MLOL)": (44.494, 11.343),
-        "Metropolitan New York Library Council (METRO)": (40.748, -73.992),
-        "The National Archives (UK)": (51.481, -0.279),
-        "National Institute of Japanese Literature": (35.712, 139.404),
-        "National Library of Estonia": (59.436, 24.744),
-        "National Library of Israel": (31.776, 35.198),
-        "National Library of Scotland": (55.949, -3.192),
-        "Notch8": (33.091, -117.264),
-        "Systemik Solutions": (-33.879, 151.188),
-        "University of Amsterdam": (52.369, 4.889),
-        "University of Bern": (46.950, 7.438),
-        "University of British Columbia Libraries": (49.268, -123.252),
-        "University of Chicago Library": (41.790, -87.600),
-        "University of Minnesota Libraries": (44.974, -93.235),
-        "Vienna University Library": (48.213, 16.360),
-        "Saint Louis University": (38.637, -90.234),
+        "4Science": ("Q65557960", None, (45.464, 9.190)),  # Milan
+        "Cambridge University": ("Q35794", None, None),
+        "Canadian Research Knowledge Network": ("Q76609347", None, None),
+        "Dartmouth College": ("Q49116", None, None),
+        "DB Seret": (None, None, (41.903, 12.496)),  # Rome (also London)
+        "Folger Shakespeare Library": ("Q728116", None, None),
+        "Göttingen State and University Library": ("Q564783", None, None),
+        "The Huntington Library, Art Museum, and Botanical Gardens": ("Q1400558", None, None),
+        "Kyoto University Library Network": ("Q111735403", "Q336264", None),  # Kyoto University
+        "LYRASIS": ("Q6709869", None, (33.7915, -84.3880)),  # Atlanta (headquarters)
+        "MediaLibraryOnLine (MLOL)": ("Q104159743", None, (44.494, 11.343)),  # Bologna
+        "Metropolitan New York Library Council (METRO)": ("Q15253272", None, (40.762, -73.999)),  # Manhattan
+        "The National Archives (UK)": ("Q392703", None, None),
+        "National Institute of Japanese Literature": ("Q4346458", None, None),
+        "National Library of Estonia": ("Q609471", None, (59.4319, 24.7379)),  # Tõnismägi 2, Tallinn
+        "National Library of Israel": ("Q188915", None, None),
+        "National Library of Scotland": ("Q1670994", None, None),
+        "Notch8": (None, None, (33.091, -117.264)),  # Carlsbad, California
+        "Systemik Solutions": (None, None, (-33.879, 151.188)),  # Glebe, Sydney
+        "University of Amsterdam": ("Q214341", None, None),
+        "University of Bern": ("Q659080", None, None),
+        "University of British Columbia Libraries": ("Q391028", None, None),  # University of British Columbia
+        "University of Chicago Library": ("Q7895259", None, None),
+        "University of Minnesota Libraries": ("Q7895799", "Q238101", None),  # University of Minnesota
+        "Vienna University Library": ("Q1478417", None, None),
+        "Saint Louis University": ("Q734774", None, None),
     },
 }
 
 CATEGORY = {"IIIF Adopters": "adopter", "Museums": "museum"}  # member folders of the KML are outdated
+
+
+def get_json(url):
+    for wait in (5, 15, 40, 90):
+        try:
+            return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60))
+        except (urllib.error.HTTPError, json.JSONDecodeError):
+            time.sleep(wait)
+    raise RuntimeError("Wikidata did not answer: " + url)
+
+
+def wikidata_coordinates(qids):
+    """P625 of each item, preferred rank first, as {qid: (lat, lon)}."""
+    found, qids = {}, sorted(set(qids))
+    for i in range(0, len(qids), 50):
+        data = get_json("https://www.wikidata.org/w/api.php?" + urllib.parse.urlencode(
+            {"action": "wbgetentities", "ids": "|".join(qids[i:i + 50]), "props": "claims", "format": "json"}))
+        for qid, entity in data.get("entities", {}).items():
+            claims = [c for c in entity.get("claims", {}).get("P625", []) if c["mainsnak"].get("datavalue")]
+            claims.sort(key=lambda c: c.get("rank") != "preferred")
+            if claims:
+                v = claims[0]["mainsnak"]["datavalue"]["value"]
+                found[qid] = (v["latitude"], v["longitude"])
+        time.sleep(2)
+    return found
 
 
 def main(out):
@@ -118,16 +152,28 @@ def main(out):
             lon, lat = map(float, coords.text.strip().split(",")[:2])
             features.append({"type": "Feature", "properties": {"name": name, "category": cat},
                              "geometry": {"type": "Point", "coordinates": [round(lon, 4), round(lat, 4)]}})
+
+    wanted = [c or q for members in MEMBERS.values() for q, c, _ in members.values() if c or q]
+    wd = wikidata_coordinates(wanted)
+    sources = {"wikidata": 0, "manual": 0}
     for cat, members in MEMBERS.items():
-        for name, ll in members.items():
+        for name, (qid, coord_qid, manual) in members.items():
+            ll = wd.get(coord_qid or qid) if (coord_qid or qid) else None
+            source = "wikidata"
+            if ll is None:
+                ll, source = manual, "manual"
             if ll is None:
                 unplaced.append(name)
                 continue
-            features.append({"type": "Feature", "properties": {"name": name, "category": cat},
-                             "geometry": {"type": "Point", "coordinates": [ll[1], ll[0]]}})
+            sources[source] += 1
+            props = {"name": name, "category": cat}
+            if qid:
+                props["wikidata"] = qid
+            features.append({"type": "Feature", "properties": props,
+                             "geometry": {"type": "Point", "coordinates": [round(ll[1], 5), round(ll[0], 5)]}})
     with open(out, "w") as f:
         json.dump({"type": "FeatureCollection", "features": features}, f, ensure_ascii=False, separators=(",", ":"))
-    print(len(features), "points written;", len(unplaced), "not placed:", unplaced)
+    print(len(features), "points written; members from", sources, ";", len(unplaced), "not placed:", unplaced)
 
 
 if __name__ == "__main__":
