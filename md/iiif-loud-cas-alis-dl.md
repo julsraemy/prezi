@@ -186,15 +186,21 @@ Une suite de **spécifications ouvertes** et une **communauté mondiale** (bibli
 
 ---
 
-# Zoom profond dans des images géantes
+# Zoom profond
 
 ![center w:800](https://julsraemy.ch/prezi/assets/iiif_deepzoom.gif)
 
 <div style="font-size: 60%;">
 
-近江國絵圖 (Ōmi Kuni-ezu). 1837. Stanford University Libraries. https://purl.stanford.edu/hs631zg4177
+近江國絵圖 (Ōmi Kuni-ezu). 1837. 1 carte en couleur, 345 × 504 cm, échelle 1:21 600. Stanford University Libraries. https://purl.stanford.edu/hs631zg4177
 
 </div>
+
+<!-- 
+
+Carte de la province d'Ōmi (actuelle préfecture de Shiga), 1837 : plus de 3 mètres sur 5 dans la réalité. Le zoom profond permet de lire chaque détail sans manipuler l'original ni télécharger un fichier énorme : la visionneuse ne charge que les tuiles visibles.
+
+-->
 
 ---
 
@@ -242,7 +248,80 @@ Manifest IIIF : https://iiif.wellcomecollection.org/presentation/v2/b22458876
 
 ---
 
-# Au-delà des images
+# Faire participer le public
+
+![center w:640](https://julsraemy.ch/prezi/assets/crowdsourcing-nlw.gif)
+
+<div style="font-size: 60%;">
+
+Projet Torf de la Bibliothèque nationale du pays de Galles, réalisé avec la plateforme Madoc de Digirati
+
+</div>
+
+<!-- 
+
+Crowdsourcing : le public identifie des personnes, des lieux ou des objets sur des documents numérisés. Les contributions sont des annotations IIIF, qui peuvent aussi être géolocalisées.
+
+-->
+
+---
+
+# Raconter une image
+
+![center w:600](https://julsraemy.ch/prezi/assets/storiiies.gif)
+
+<div style="font-size: 60%;">
+
+Storiiies, Cogapp : https://www.cogapp.com/r-d/storiiies
+
+</div>
+
+<!-- 
+
+Storytelling : guider le public à travers une image par une suite d'annotations, comme une visite commentée. Un outil de médiation simple, construit sur les annotations IIIF.
+
+-->
+
+---
+
+# Superposer des techniques d'imagerie
+
+![center w:680](https://julsraemy.ch/prezi/assets/Leiden_curtain_viewer.gif)
+
+<div style="font-size: 60%;">
+
+The Leiden Collection, Curtain Viewer : https://www.theleidencollection.com/viewer/david-and-uriah/
+
+</div>
+
+<!-- 
+
+Comparer différentes couches d'imagerie d'une même œuvre (lumière visible, infrarouge, rayons X) : intéressant pour la restauration et l'étude matérielle.
+
+-->
+
+---
+
+# Au-delà des images : l'histoire orale
+
+![center w:700](https://julsraemy.ch/prezi/assets/iiif-docuteam-2026/utk-iiif-av.gif)
+
+<div style="font-size: 60%;">
+
+Entretien avec Adesola Odunayo, 23 avril 2020. _Rising from the Ashes_, University of Tennessee : https://rfta.lib.utk.edu/interviews/object/adesola-odunayo-2020-04-23/
+Manifest IIIF : https://digital.lib.utk.edu/assemble/manifest/rfta/86
+
+</div>
+
+<!-- 
+
+IIIF décrit aussi l'audio et la vidéo (depuis la version 3.0 de l'API Presentation) : ici, un entretien vidéo d'histoire orale présenté avec sa transcription synchronisée. Pertinent pour les archives audiovisuelles.
+
+-->
+
+---
+
+# Au-delà des images : la musique
 
 ![center w:700](https://iiif.io/assets/uploads/ddmal_section.gif)
 
@@ -252,6 +331,30 @@ Démo IIIF AV Player de l'Université McGill
 Manifest IIIF : https://ddmal.ca/IIIF-AV-player/samples/Chopin_Etude_Op_10_No_9_vid/manifest_chopin_etude_vid_multicanvas.json
 
 </div>
+
+<!-- 
+
+Une interprétation filmée d'une étude de Chopin, synchronisée avec sa partition : vidéo et images numérisées réunies dans un même Manifest.
+
+-->
+
+---
+
+# Explorer une archive photographique
+
+![center w:780](https://julsraemy.ch/prezi/assets/12sunsets.gif)
+
+<div style="font-size: 60%;">
+
+12 Sunsets, les photographies de Sunset Boulevard par Ed Ruscha (Getty Research Institute) : https://12sunsets.getty.edu/
+
+</div>
+
+<!-- 
+
+Plateforme interactive lancée en 2020 par le J. Paul Getty Trust pour explorer Sunset Boulevard sur près de 60 ans (1965-2007), tel que photographié par Ed Ruscha. Les quelque 65 000 photographies sont servies en IIIF et reliées au Getty Research Institute : IIIF comme intermédiaire entre l'archive et une expérience de médiation sur mesure.
+
+-->
 
 ---
 
