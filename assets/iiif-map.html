@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IIIF Around the World</title>
+<!-- Map of IIIF adopters, museums and consortium members for embedding in the decks.
+     Data: assets/iiif-map.geojson, built by scripts/iiif-map-data.py from the
+     IIIF community map (https://bit.ly/iiifmap). Light basemap by CARTO. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  html, body, #map { height: 100%; margin: 0; }
+  body { background: #f4f4f2; font: 14px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #map { background: #f4f4f2; }
+  .legend { background: rgba(255,255,255,.92); padding: 8px 12px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.2); color: #222; }
+  .legend div { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
+  .dot { display: inline-block; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+  .message { display: grid; place-items: center; height: 100%; padding: 1em; text-align: center; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  (function () {
+    var el = document.getElementById("map");
+    if (!window.L) { el.innerHTML = '<div class="message">The map could not be loaded.</div>'; return; }
+
+    var STYLE = {
+      member:    { color: "#ED1D33", radius: 6.5, label: "Consortium member" },
+      associate: { color: "#F28C28", radius: 5.5, label: "Consortium associate member" },
+      museum:    { color: "#2873AB", radius: 4,   label: "Museum" },
+      adopter:   { color: "#7A8C99", radius: 4,   label: "Other adopter" }
+    };
+    var ORDER = ["adopter", "museum", "associate", "member"];  // drawn bottom to top
+
+    var map = L.map(el, { scrollWheelZoom: false, worldCopyJump: true, minZoom: 1 }).setView([30, 5], 2);
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+      subdomains: "abcd", maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    }).addTo(map);
+
+    var legend = L.control({ position: "bottomleft" });
+    legend.onAdd = function () {
+      var div = L.DomUtil.create("div", "legend");
+      ORDER.slice().reverse().forEach(function (k) {
+        var s = STYLE[k], d = 2 * s.radius;
+        var row = document.createElement("div");
+        row.innerHTML = '<span class="dot" style="width:' + d + 'px;height:' + d + 'px;background:' + s.color + '"></span>';
+        row.appendChild(document.createTextNode(s.label));
+        div.appendChild(row);
+      });
+      return div;
+    };
+    legend.addTo(map);
+
+    fetch("iiif-map.geojson").then(function (r) { return r.json(); }).then(function (data) {
+      ORDER.forEach(function (cat) {
+        L.geoJSON(data, {
+          filter: function (f) { return f.properties.category === cat; },
+          pointToLayer: function (f, latlng) {
+            var s = STYLE[cat];
+            return L.circleMarker(latlng, { radius: s.radius, fillColor: s.color, fillOpacity: .9, color: "#fff", weight: 1.2 });
+          },
+          onEachFeature: function (f, layer) { var t = document.createElement("span"); t.textContent = f.properties.name; layer.bindTooltip(t); }
+        }).addTo(map);
+      });
+    }).catch(function () {});
+  })();
+</script>
+</body>
+</html>

@@ -375,10 +375,10 @@ Plateforme interactive lancée en 2020 par le J. Paul Getty Trust pour explorer 
 
 <div style="display: flex; gap: 28px; align-items: flex-start;">
 <div style="flex: 1.6; text-align: center;">
-<img src="https://julsraemy.ch/prezi/assets/iiif-map.png" alt="Carte des institutions utilisant IIIF" style="max-width: 100%; max-height: 430px;">
+<iframe src="https://julsraemy.ch/prezi/assets/iiif-map.html" title="Carte des institutions utilisant IIIF" style="width: 100%; height: 430px; border: 0;" loading="lazy" allowfullscreen></iframe>
 <div style="font-size: 60%;">
 
-Carte des institutions utilisant IIIF : https://bit.ly/iiifmap
+Carte inspirée de la carte communautaire des institutions utilisant IIIF : https://bit.ly/iiifmap
 
 </div>
 </div>
@@ -396,12 +396,16 @@ Rijksmuseum, Victoria & Albert Museum, National Gallery of Art, Getty, Yale Cent
 **Universités et agrégateurs**
 Cambridge, Harvard, Oxford, Stanford, Europeana, DPLA
 
+**Un consortium** de 73 membres (2026) finance et coordonne la communauté : https://iiif.io/community/consortium/
+
 </div>
 </div>
 
 <!-- 
 
 Une communauté mondiale et ouverte. Et ce ne sont que les institutions connues : comme IIIF est ouvert, chacun peut l'implémenter sans le déclarer.
+
+Le consortium IIIF (73 membres en 2026 : 3 membres « Champion », 44 membres à part entière et 26 membres associés, en rouge et orange sur la carte ; liste : https://iiif.io/community/consortium/members/) finance et coordonne la communauté : groupes de travail, rédaction des spécifications, événements. Mais n'importe qui peut participer aux groupes et aux appels communautaires sans en être membre.
 
 -->
 
@@ -1036,7 +1040,7 @@ IIIF lui-même réutilise le Web Annotation Data Model : dans un Manifest, l'ima
     <div style="text-align: center; width: 60%;">
         <img src="https://julsraemy.ch/prezi/assets/linked-art-rijks-2023.jpeg" alt="Participant·e·s de la rencontre Linked Art à Amsterdam (2023)" style="width: 90%; height: auto;">
         <div style="font-size: 60%;">
-Rencontre éditoriale et événement de diffusion Linked Art à Amsterdam (2023)
+Rencontre éditoriale et événement de promotion Linked Art à Amsterdam (2023)
         </div>
     </div>
 </div>
