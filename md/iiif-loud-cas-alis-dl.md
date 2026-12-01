@@ -358,6 +358,42 @@ Plateforme interactive lancée en 2020 par le J. Paul Getty Trust pour explorer 
 
 ---
 
+# IIIF dans le monde
+
+<div style="display: flex; gap: 28px; align-items: flex-start;">
+<div style="flex: 1.6; text-align: center;">
+<img src="https://julsraemy.ch/prezi/assets/iiif-map.png" alt="Carte des institutions utilisant IIIF" style="max-width: 100%; max-height: 430px;">
+<div style="font-size: 60%;">
+
+Carte des institutions utilisant IIIF : https://bit.ly/iiifmap
+
+</div>
+</div>
+<div style="flex: 1; font-size: 62%;">
+
+**Bibliothèques**
+BnF, British Library, Library of Congress, Vaticane, bibliothèques nationales du pays de Galles et d'Écosse
+
+**Archives**
+Archives fédérales suisses, Archives nationales de Suède, Internet Archive
+
+**Musées**
+Rijksmuseum, Victoria & Albert Museum, National Gallery of Art, Getty, Yale Center for British Art
+
+**Universités et agrégateurs**
+Cambridge, Harvard, Oxford, Stanford, Europeana, DPLA
+
+</div>
+</div>
+
+<!-- 
+
+Une communauté mondiale et ouverte. Et ce ne sont que les institutions connues : comme IIIF est ouvert, chacun peut l'implémenter sans le déclarer.
+
+-->
+
+---
+
 # IIIF en Suisse
 
 <div style="display: flex; gap: 30px; font-size: 70%;">
