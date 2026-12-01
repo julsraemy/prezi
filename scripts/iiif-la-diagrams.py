@@ -279,4 +279,55 @@ fragment_text()
 fragment_object()
 fragment_la2iiif()
 fragment_iiif2la()
+
+def fragment_manifest():
+    s = Svg(580, 430, "Fragment: the Kaiser IIIF Manifest (Presentation API 2.1) and its main properties")
+    s.box(10, 170, 190, 84, "Sous les étoiles", "sc:Manifest (2.1)", C["manifest"])
+    s.raw('<path class="edge" d="M200,212 L232,212" style="marker-end:none"/>')
+    s.raw('<line x1="232" y1="44" x2="232" y2="378" stroke="#555" stroke-width="2"/>')
+
+    def child(y, h, prop, lines, col, dashed=False):
+        s.edge([(232, y + 24), (258, y + 24)])
+        dash = ' stroke-dasharray="6 4"' if dashed else ""
+        s.raw(f'<rect class="box" x="260" y="{y}" width="300" height="{h}" rx="12" fill="{col}"{dash}/>')
+        s.raw(f'<text class="prop start" x="276" y="{y + 22}">{escape(prop)}</text>')
+        for i, t in enumerate(lines):
+            s.raw(f'<text class="lbl start" x="276" y="{y + 46 + i * 21}">{escape(t)}</text>')
+
+    child(20, 150, "metadata (label / value)", ["Titel", "Autor, Beteiligte", "Impressum",
+                                                 "Besitzende Institution", "DOI"], C["literal"])
+    child(186, 58, "attribution", ["e-rara, the platform for digitized..."], C["literal"])
+    child(260, 78, "seeAlso", ["METS record", "application/xml"], C["digital"])
+    child(354, 58, "license", ["missing: no machine-readable rights"], "#ffffff", dashed=True)
+    s.save("iiif-frag-manifest.svg")
+
+
+def fragment_ranges():
+    s = Svg(640, 600, "Fragment: the Kaiser table of contents as IIIF Ranges (structures)")
+    s.box(20, 15, 300, 70, "Table of Contents", "sc:Range · viewingHint: top", C["range"])
+    ranges = [("Vorderdeckel", 4), ("Titelblatt", 4), ("Dédicace: A ma mère", 4), ("Sous les étoiles", 4),
+              ("Pélerinage", 34), ("L'oasis", 20), ("Cloches lointaines", 50), ("Après le naufrage", 40),
+              ("Inhaltsverzeichnis", 6), ("Rückdeckel", 2)]
+    s.raw('<line x1="50" y1="85" x2="50" y2="558" stroke="#555" stroke-width="2"/>')
+    s.text(58, 112, "ranges", "pl")
+    for i, (t, n) in enumerate(ranges):
+        y = 126 + i * 46
+        s.edge([(50, y + 18), (78, y + 18)])
+        s.raw(f'<rect class="box" x="80" y="{y}" width="260" height="36" rx="10" fill="{C["range"]}" style="fill-opacity:.55"/>')
+        s.raw(f'<text class="lbl start" x="94" y="{y + 23}" style="font-weight:600">{escape(t)}</text>')
+        s.raw(f'<text class="prop end" x="330" y="{y + 23}">{n}</text>')
+    # canvases of the first range
+    s.edge([(340, 144), (438, 144)])
+    s.text(350, 134, "canvases", "pl")
+    for i in range(4):
+        x = 442 + i * 46
+        s.raw(f'<rect x="{x}" y="112" width="36" height="52" rx="3" fill="{C["canvas"]}" stroke="#333"/>')
+        s.raw(f'<text class="prop mid" x="{x + 18}" y="182">[{i + 1}]</text>')
+    s.text(442, 214, "4 Canvases (pages)", "lbl")
+    s.text(442, 240, "168 Canvases in all", "prop")
+    s.save("iiif-frag-ranges.svg")
+
+
+fragment_manifest()
+fragment_ranges()
 print("done")

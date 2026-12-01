@@ -410,7 +410,7 @@ Les deux API principales dans une visionneuse : l'API Image fournit les pixels (
 
 ![center w:620](https://iiif.io/api/image/3.0/img/transformation.png)
 
-<div style="font-size: 70%;">
+<div style="font-size: 55%;">
 
 - **Requête d'image** : https://iiif.ptt-archiv.ch/iiif/3/P-38-2-1851-08.jp2/full/max/0/default.jpg
 - **Informations sur l'image** (JSON-LD) : https://iiif.ptt-archiv.ch/iiif/3/P-38-2-1851-08.jp2/info.json
@@ -469,6 +469,12 @@ Quel paramètre a changé pour chaque variante ?
 </div>
 
 Une **seule image maîtresse**, toutes les variantes **à la demande** : pas de dérivés préparés à l'avance, et chaque détail se cite par une simple URL.
+
+<div style="font-size: 75%;">
+
+💡 *IIIF Image Inspector* : <https://iiifimage.link/>
+
+</div>
 
 <!-- 
 
@@ -561,7 +567,12 @@ Le conteneur est le Canvas depuis la version 2.1 ; la version 4.0 y ajoute la Ti
 
 # Le Manifest d'Isabelle Kaiser
 
-<div style="font-size: 55%;">
+<style scoped>
+pre { white-space: pre-wrap; }
+</style>
+
+<div style="display: flex; gap: 24px; align-items: center;">
+<div style="flex: 1.3; font-size: 46%;">
 
 ```json
 {
@@ -582,10 +593,19 @@ Le conteneur est le Canvas depuis la version 2.1 ; la version 4.0 y ajoute la Ti
     "format": "application/xml",
     "label": "METS"
   },
-  "service": [{ "profile": "http://iiif.io/api/search/1/search", "label": "Search within this manifest" }],
   ...
 }
 ```
+
+</div>
+<div style="flex: 1; text-align: center;">
+<img src="https://julsraemy.ch/prezi/assets/iiif-frag-manifest.svg" alt="Schéma : le Manifest et ses principales propriétés" style="max-width: 100%; max-height: 480px;">
+</div>
+</div>
+
+<div style="font-size: 55%;">
+
+Manifest IIIF : https://www.e-rara.ch/i3f/v20/30561631/manifest
 
 </div>
 
@@ -595,7 +615,7 @@ Extrait simplifié. À commenter :
 - label et metadata : des paires libellé/valeur pour l'affichage, ici en allemand.
 - L'autrice est une chaîne de caractères, pas un lien vers une autorité (GND, Wikidata) : la visionneuse ne « sait » pas qui est Isabelle Kaiser.
 - seeAlso renvoie vers une notice METS lisible par une machine.
-- Un service de recherche plein texte (Content Search API) est annoncé.
+- Retiré de l'extrait : le Manifest annonce aussi un service de recherche plein texte (Content Search API 1, « Search within this manifest »), mais il ne fonctionne pas. Déclarer un service ne suffit pas, encore faut-il qu'il réponde.
 - Aucune propriété license : les conditions d'utilisation ne sont pas exprimées de manière lisible par une machine (on y revient dans la partie droits).
 
 -->
@@ -604,7 +624,8 @@ Extrait simplifié. À commenter :
 
 # Une table des matières : les Ranges
 
-<div style="font-size: 60%;">
+<div style="display: flex; gap: 24px; align-items: center;">
+<div style="flex: 1.2; font-size: 50%;">
 
 ```json
 "structures": [
@@ -629,6 +650,16 @@ Extrait simplifié. À commenter :
     ]
   },
 ```
+
+</div>
+<div style="flex: 1; text-align: center;">
+<img src="https://julsraemy.ch/prezi/assets/iiif-frag-ranges.svg" alt="Schéma : la table des matières du Manifest Kaiser en Ranges" style="max-width: 100%; max-height: 490px;">
+</div>
+</div>
+
+<div style="font-size: 55%;">
+
+Manifest IIIF : https://www.e-rara.ch/i3f/v20/30561631/manifest
 
 </div>
 
@@ -784,7 +815,7 @@ Relier chaque principe à ce qu'on vient de voir, pour que les principes ne rest
 
 ---
 
-![bg center width:45% opacity:0.07](https://json-ld.org/images/json-ld-logo.png) 
+![bg center width:45% opacity:0.05](https://json-ld.org/images/json-ld-logo.png) 
 
 # Écosystème LOUD
 
@@ -800,7 +831,7 @@ Relier chaque principe à ce qu'on vient de voir, pour que les principes ne rest
 
 ## Linked Art
 
-* Un profil d'application de CIDOC-CRM et une API pour **décrire sémantiquement** le patrimoine culturel, y compris les services IIIF qui le donnent à voir.
+* Un profil d'application de CIDOC-CRM et des points de terminaisons d'API pour **décrire sémantiquement** le patrimoine culturel, y compris des ressources et services IIIF.
 
 </div>
 
@@ -1217,7 +1248,7 @@ Deux liens réciproques : IIIF pour voir, Linked Art pour décrire. C'est le cœ
 ![bg opacity:.16](https://th-thumbnailer.cdn-si-edu.com/DZU5wD7JlgYEjvqC0RGXWZ_45EM=/1000x750/filters:no_upscale()/https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer/fa/49/fa494e15-0d54-403d-9c50-3af1c5890780/ypmarexhgreathall001web.jpg)
 ![bg opacity:.16](https://artgallery.yale.edu/sites/default/files/styles/max_2600x2600/public/2023-03/2023-ag-exb-4581-0003-pub.jpg)
 
-LUX offre un accès unifié, fondé sur des standards ouverts (Linked Art, IIIF), à plus de 41 millions de ressources des musées, archives et bibliothèques de l'Université Yale :
+LUX offre un accès unifié, fondé sur des standards ouverts (Linked Art, IIIF), à plus de 42 millions de ressources des musées, archives et bibliothèques de l'Université Yale :
 
 - Yale University Library
 - Yale Center for British Art

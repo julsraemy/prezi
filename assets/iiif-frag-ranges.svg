@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 600" width="640" height="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+  </marker>
+  <style>
+    .box { stroke: #333; stroke-width: 1.5; }
+    .t { font-size: 18px; font-weight: 600; fill: #111; text-anchor: middle; }
+    .c { font-size: 13.5px; fill: #444; text-anchor: middle; font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; }
+    .edge { stroke: #555; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    .dashed { stroke-dasharray: 7 5; }
+    .lbl { font-size: 14.5px; fill: #222; }
+    .prop { font-size: 12.5px; fill: #666; font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; }
+    .pl { font-size: 14.5px; fill: #222; font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; }
+    .mid { text-anchor: middle; }
+    .start { text-anchor: start; }
+    .end { text-anchor: end; }
+    .note { font-size: 15px; fill: #333; }
+    .head { font-size: 20px; font-weight: 700; fill: #111; }
+  </style>
+</defs>
+
+  <!-- Fragment: the Kaiser table of contents as IIIF Ranges (structures) -->
+  <rect class="box" x="20" y="15" width="300" height="70" rx="16" fill="#9fdcaa"/>
+  <text class="t" x="170.0" y="46.0">Table of Contents</text>
+  <text class="c" x="170.0" y="67.0">sc:Range · viewingHint: top</text>
+  <line x1="50" y1="85" x2="50" y2="558" stroke="#555" stroke-width="2"/>
+  <text class="pl start" x="58" y="112">ranges</text>
+  <path class="edge" d="M50,144 L78,144"/>
+  <rect class="box" x="80" y="126" width="260" height="36" rx="10" fill="#9fdcaa" style="fill-opacity:.55"/>
+  <text class="lbl start" x="94" y="149" style="font-weight:600">Vorderdeckel</text>
+  <text class="prop end" x="330" y="149">4</text>
+  <path class="edge" d="M50,190 L78,190"/>
+  <rect class="box" x="80" y="172" width="260" height="36" rx="10" fill="#9fdcaa" style="fill-opacity:.55"/>
+  <text class="lbl start" x="94" y="195" style="font-weight:600">Titelblatt</text>
+  <text class="prop end" x="330" y="195">4</text>
+  <path class="edge" d="M50,236 L78,236"/>
+  <rect class="box" x="80" y="218" width="260" height="36" rx="10" fill="#9fdcaa" style="fill-opacity:.55"/>
+  <text class="lbl start" x="94" y="241" style="font-weight:600">Dédicace: A ma mère</text>
+  <text class="prop end" x="330" y="241">4</text>
+  <path class="edge" d="M50,282 L78,282"/>
+  <rect class="box" x="80" y="264" width="260" height="36" rx="10" fill="#9fdcaa" style="fill-opacity:.55"/>
+  <text class="lbl start" x="94" y="287" style="font-weight:600">Sous les étoiles</text>
+  <text class="prop end" x="330" y="287">4</text>
+  <path class="edge" d="M50,328 L78,328"/>
+  <rect class="box" x="80" y="310" width="260" height="36" rx="10" fill="#9fdcaa" style="fill-opacity:.55"/>
+  <text class="lbl start" x="94" y="333" style="font-weight:600">Pélerinage</text>
+  <text class="prop end" x="330" y="333">34</text>
+  <path class="edge" d="M50,374 L78,374"/>
+  <rect class="box" x="80" y="356" width="260" height="36" rx="10" fill="#9fdcaa" style="fill-opacity:.55"/>
+  <text class="lbl start" x="94" y="379" style="font-weight:600">L&#x27;oasis</text>
+  <text class="prop end" x="330" y="379">20</text>
+  <path class="edge" d="M50,420 L78,420"/>
+  <rect class="box" x="80" y="402" width="260" height="36" rx="10" fill="#9fdcaa" style="fill-opacity:.55"/>
+  <text class="lbl start" x="94" y="425" style="font-weight:600">Cloches lointaines</text>
+  <text class="prop end" x="330" y="425">50</text>
+  <path class="edge" d="M50,466 L78,466"/>
+  <rect class="box" x="80" y="448" width="260" height="36" rx="10" fill="#9fdcaa" style="fill-opacity:.55"/>
+  <text class="lbl start" x="94" y="471" style="font-weight:600">Après le naufrage</text>
+  <text class="prop end" x="330" y="471">40</text>
+  <path class="edge" d="M50,512 L78,512"/>
+  <rect class="box" x="80" y="494" width="260" height="36" rx="10" fill="#9fdcaa" style="fill-opacity:.55"/>
+  <text class="lbl start" x="94" y="517" style="font-weight:600">Inhaltsverzeichnis</text>
+  <text class="prop end" x="330" y="517">6</text>
+  <path class="edge" d="M50,558 L78,558"/>
+  <rect class="box" x="80" y="540" width="260" height="36" rx="10" fill="#9fdcaa" style="fill-opacity:.55"/>
+  <text class="lbl start" x="94" y="563" style="font-weight:600">Rückdeckel</text>
+  <text class="prop end" x="330" y="563">2</text>
+  <path class="edge" d="M340,144 L438,144"/>
+  <text class="pl start" x="350" y="134">canvases</text>
+  <rect x="442" y="112" width="36" height="52" rx="3" fill="#fde0e0" stroke="#333"/>
+  <text class="prop mid" x="460" y="182">[1]</text>
+  <rect x="488" y="112" width="36" height="52" rx="3" fill="#fde0e0" stroke="#333"/>
+  <text class="prop mid" x="506" y="182">[2]</text>
+  <rect x="534" y="112" width="36" height="52" rx="3" fill="#fde0e0" stroke="#333"/>
+  <text class="prop mid" x="552" y="182">[3]</text>
+  <rect x="580" y="112" width="36" height="52" rx="3" fill="#fde0e0" stroke="#333"/>
+  <text class="prop mid" x="598" y="182">[4]</text>
+  <text class="lbl start" x="442" y="214">4 Canvases (pages)</text>
+  <text class="prop start" x="442" y="240">168 Canvases in all</text>
+</svg>
