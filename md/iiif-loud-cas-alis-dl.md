@@ -306,10 +306,10 @@ Comparer différentes couches d'imagerie d'une même œuvre (lumière visible, i
 
 ![center w:700](https://julsraemy.ch/prezi/assets/iiif-docuteam-2026/utk-iiif-av.gif)
 
-<div style="font-size: 60%;">
+<div style="font-size: 50%;">
 
-Entretien avec Adesola Odunayo, 23 avril 2020. _Rising from the Ashes_, University of Tennessee : https://rfta.lib.utk.edu/interviews/object/adesola-odunayo-2020-04-23/
-Manifest IIIF : https://digital.lib.utk.edu/assemble/manifest/rfta/86
+Entretien avec Adesola Odunayo, 23 avril 2020. _Rising from the Ashes_, University of Tennessee : https://digital.lib.utk.edu/concern/videos/c4ef3916-8960-4f34-a56c-628605cb4c7a
+Manifest IIIF : https://digital.lib.utk.edu/concern/videos/c4ef3916-8960-4f34-a56c-628605cb4c7a/manifest
 
 </div>
 
