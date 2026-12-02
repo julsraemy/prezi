@@ -151,7 +151,20 @@ Quatre images, quatre institutions, toutes servies en IIIF :
 
 # Le problème : un monde de silos et de doublons
 
-![center w:800](https://julsraemy.ch/prezi/assets/silos-repos.png)
+<div style="display: flex; gap: 40px; align-items: center;">
+<div style="flex: 1; font-size: 85%;">
+
+<img src="https://julsraemy.ch/prezi/assets/silos.png" alt="Silos" style="width: 300px; height: 178px; object-fit: cover;">
+
+La diffusion d'images sur le web a longtemps été **difficile, lente, coûteuse et cloisonnée**.
+
+**Chaque institution, sa technologie** : les images sont copiées, recadrées, redimensionnées, et le lien vers la source se perd.
+
+</div>
+<div style="flex: 1.25; text-align: center;">
+<img src="https://julsraemy.ch/prezi/assets/silos-repos.png" alt="Trois dépôts en silos, sans interopérabilité" style="width: 100%;">
+</div>
+</div>
 
 <!-- 
 
@@ -528,7 +541,25 @@ Une même ressource, plusieurs visionneuses : l'institution n'est plus prisonni�
 
 <!-- 
 
-Ce que permettent les API IIIF en une animation : des images et des objets conservés dans des institutions différentes, réunis, comparés et annotés dans un même espace, sans copier les fichiers. C'est la transition vers la partie suivante : comment ça marche concrètement.
+Ce que permettent les API IIIF en une animation : des images et des objets conservés dans des institutions différentes, réunis, comparés et annotés dans un même espace, sans copier les fichiers. Transition vers la diapo suivante : l'écosystème qui rend cela possible.
+
+-->
+
+---
+
+# Un écosystème
+
+![center w:860](https://julsraemy.ch/prezi/assets/iiif-ecosystem.png)
+
+<div style="font-size: 75%;">
+
+**Une interface bien définie rend les briques interchangeables** : on peut changer de visionneuse, de serveur, ou des deux, et chercher ou annoter à travers plusieurs dépôts.
+
+</div>
+
+<!-- 
+
+La normalisation par les API permet de chercher à travers plusieurs dépôts, de voir les annotations d'autres institutions, ou d'afficher les images d'une institution dans une application tierce. Transition vers la partie suivante : comment ça marche concrètement.
 
 -->
 
@@ -1752,6 +1783,8 @@ Snydman, S., Sanderson, R., & Cramer, T. (2015). The International Image Interop
 Kaiser, Isabelle. _Sous les étoiles : poésies_. Genève : H. Georg, 1890. Zentralbibliothek Zürich, CFM K 955. e-rara. https://doi.org/10.3931/e-rara-139152 (domaine public)
 
 Postverwaltung Generaldirektion. _Tableau des courses postales de l'administration des postes de la Confédération suisse / Kurs-Karte der schweizerischen Postverwaltung_ (postes, chemins de fer, bateaux à vapeur). Août 1851. Archives PTT, P-38-2-1851-08. https://mfk.rechercheonline.ch/pttarchiv:188028 (hors délai de protection)
+
+Lee, Russell. _Grain elevators, Caldwell, Idaho_. Juillet 1941. Diapositive couleur. Farm Security Administration/Office of War Information Color Photographs, Library of Congress, Prints and Photographs Division, LC-DIG-fsac-1a34206. https://hdl.loc.gov/loc.pnp/fsac.1a34206 (aucune restriction de publication connue)
 
 Images de la diapositive « Les images sont des vecteurs d'information fondamentaux » (domaine public, sauf mention contraire) :
 

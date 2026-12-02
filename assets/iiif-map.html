@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IIIF Around the World</title>
-<!-- Map of IIIF adopters, museums and consortium members for embedding in the decks.
+<!-- Map of IIIF adopters and consortium members for embedding in the decks.
      Data: assets/iiif-map.geojson, built by scripts/iiif-map-data.py from the
      IIIF community map (https://bit.ly/iiifmap) and the IIIF Consortium members page.
      Basemap: Natural Earth countries (public domain): 1:110m at world scale (assets/world-countries-110m.geojson),
@@ -44,10 +44,9 @@
     var STYLE = {
       member:    { color: "#ED1D33", label: "Consortium full member" },
       associate: { color: "#F28C28", label: "Consortium associate member" },
-      museum:    { color: "#2873AB", label: "Museum" },
-      adopter:   { color: "#2E6B3F", label: "Other adopter" }
+      adopter:   { color: "#2E6B3F", label: "Adopter" }
     };
-    var ORDER = ["adopter", "museum", "associate", "member"];  // drawn bottom to top
+    var ORDER = ["adopter", "associate", "member"];  // drawn bottom to top
 
     var legend = document.getElementById("legend");
     ORDER.slice().reverse().forEach(function (k) {
@@ -117,9 +116,9 @@
         ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 0.6 / k; ctx.stroke(base);
         ctx.lineWidth = 1 / k;
         ORDER.forEach(function (cat) {
-          var dots = new Path2D(), r = R / k;
-          byCat[cat].forEach(function (n) { dots.moveTo(n.x + r, n.y); dots.arc(n.x, n.y, r, 0, 2 * Math.PI); });
-          ctx.fillStyle = STYLE[cat].color; ctx.fill(dots); ctx.stroke(dots);
+          var r = R / k;
+          ctx.fillStyle = STYLE[cat].color;
+          byCat[cat].forEach(function (n) { ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 2 * Math.PI); ctx.fill(); ctx.stroke(); });
         });
         ctx.restore();
       }
@@ -154,15 +153,15 @@
 
       // Zoom: drag to pan, double-click or buttons to zoom; the wheel is left to the slides.
       // The nudge is recomputed once the gesture ends.
-      var zoom = d3.zoom().scaleExtent([1, 80]).translateExtent([[0, 0], [W, H]])
+      var zoom = d3.zoom().scaleExtent([1, 2000]).translateExtent([[0, 0], [W, H]])
         .filter(function (ev) { return ev.type !== "wheel" && !ev.button; })
         .on("zoom", function (ev) { t = ev.transform; if (t.k >= DETAIL_K) loadFine(); redraw(); })
         .on("end", function (ev) {
           if (ev.transform.k !== lastK) { lastK = ev.transform.k; layout(lastK); redraw(); }
         });
       var sel = d3.select(canvas).call(zoom);
-      document.getElementById("zin").onclick = function () { sel.transition().duration(300).call(zoom.scaleBy, 1.8); };
-      document.getElementById("zout").onclick = function () { sel.transition().duration(300).call(zoom.scaleBy, 1 / 1.8); };
+      document.getElementById("zin").onclick = function () { sel.transition().duration(300).call(zoom.scaleBy, 2.5); };
+      document.getElementById("zout").onclick = function () { sel.transition().duration(300).call(zoom.scaleBy, 1 / 2.5); };
       draw();
     }).catch(function () { el.innerHTML = '<div class="message">The map data could not be loaded.</div>'; });
   })();

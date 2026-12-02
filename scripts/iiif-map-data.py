@@ -1,7 +1,7 @@
 """Build assets/iiif-map.geojson for assets/iiif-map.html.
 
 Points come from two sources:
-- IIIF adopters and museums: the IIIF community map (https://bit.ly/iiifmap,
+- IIIF adopters (including museums): the IIIF community map (https://bit.ly/iiifmap,
   Google My Maps, "IIIF Implementations and Consortium Map"), whose KML export
   carries coordinates.
 - IIIF Consortium members: the members page of iiif.io (the KML's member
@@ -108,7 +108,7 @@ MEMBERS = {
     },
 }
 
-CATEGORY = {"IIIF Adopters": "adopter", "Museums": "museum"}  # member folders of the KML are outdated
+CATEGORY = {"IIIF Adopters": "adopter", "Museums": "adopter"}  # member folders of the KML are outdated
 
 
 def get_json(url):
