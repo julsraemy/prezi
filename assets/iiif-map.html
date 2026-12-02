@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IIIF Around the World</title>
+<title>IIIF Implementations and Consortium Map</title>
 <!-- Map of IIIF adopters and consortium members for embedding in the decks.
      Data: assets/iiif-map.geojson, built by scripts/iiif-map-data.py from the
      IIIF community map (https://bit.ly/iiifmap) and the IIIF Consortium members page.
@@ -18,10 +18,16 @@
   canvas:active { cursor: grabbing; }
   canvas.on-dot { cursor: pointer; }
   .legend { position: absolute; left: 10px; bottom: 10px; background: rgba(255,255,255,.92); padding: 8px 12px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
-  .legend div { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
+  .legend button { display: flex; align-items: center; gap: 8px; margin: 3px 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+  .legend button[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
   .legend span.key { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); flex: none; }
   .zoom { position: absolute; left: 10px; top: 10px; display: flex; flex-direction: column; gap: 4px; }
   .zoom button { width: 32px; height: 32px; font: 600 18px/1 system-ui, sans-serif; border: 0; border-radius: 6px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); cursor: pointer; }
+  .search { position: absolute; right: 10px; top: 10px; display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.92); padding: 5px 8px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+  .search input { width: 170px; font: inherit; padding: 4px 8px; border: 1px solid #c5ccd2; border-radius: 5px; }
+  .search output { min-width: 1.6em; text-align: right; color: #555; }
+  h1 { position: absolute; left: 54px; top: 10px; margin: 0; padding: 8px 12px; font-size: 16px; line-height: 1.3; background: rgba(255,255,255,.92); border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.2); pointer-events: none; }
+  @media (max-width: 660px) { h1 { top: 58px; } }
   .tip { position: absolute; pointer-events: none; background: rgba(20,20,20,.88); color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 13px; white-space: nowrap; display: none; }
   .credit { position: absolute; right: 6px; bottom: 4px; font-size: 11px; color: #555; background: rgba(255,255,255,.7); padding: 1px 5px; border-radius: 3px; }
   .credit a { color: #2873AB; }
@@ -30,7 +36,9 @@
 </head>
 <body>
 <div id="map"></div>
+<h1>IIIF Implementations and Consortium Map</h1>
 <div class="zoom"><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zout" type="button" aria-label="Zoom out">−</button></div>
+<div class="search"><input id="q" type="search" placeholder="Search institutions" aria-label="Search institutions" autocomplete="off"><output id="count"></output></div>
 <div class="legend" id="legend"></div>
 <div class="tip" id="tip"></div>
 <div class="credit">Basemap: <a href="https://www.naturalearthdata.com/">Natural Earth</a> · Equal Earth projection</div>
@@ -43,14 +51,19 @@
     var R = 4.2;  // same radius for every point
     var STYLE = {
       member:    { color: "#ED1D33", label: "Consortium full member" },
-      associate: { color: "#F28C28", label: "Consortium associate member" },
+      associate: { color: "#2873AB", label: "Consortium associate member" },
       adopter:   { color: "#2E6B3F", label: "Adopter" }
     };
     var ORDER = ["adopter", "associate", "member"];  // drawn bottom to top
 
+    var hidden = {};  // types switched off in the legend
+    var refresh = function () {};
+    function toggle(k, row) { hidden[k] = !hidden[k]; row.setAttribute("aria-pressed", String(!hidden[k])); refresh(); }
     var legend = document.getElementById("legend");
     ORDER.slice().reverse().forEach(function (k) {
-      var row = document.createElement("div");
+      var row = document.createElement("button");
+      row.type = "button"; row.title = "Show or hide"; row.setAttribute("aria-pressed", "true");
+      row.onclick = function () { toggle(k, row); };
       var key = document.createElement("span");
       key.className = "key"; key.style.background = STYLE[k].color;
       row.appendChild(key); row.appendChild(document.createTextNode(STYLE[k].label));
@@ -91,7 +104,7 @@
       var sim = d3.forceSimulation().stop();
       function layout(k) {
         consortium.forEach(function (n) { n.x = n.x0 * k; n.y = n.y0 * k; n.vx = 0; n.vy = 0; });
-        sim.nodes(consortium)
+        sim.nodes(consortium.filter(function (n) { return !hidden[n.cat]; }))
           .force("x", d3.forceX(function (n) { return n.x0 * k; }).strength(0.4))
           .force("y", d3.forceY(function (n) { return n.y0 * k; }).strength(0.4))
           .force("collide", d3.forceCollide(R * 0.6))
@@ -102,7 +115,7 @@
       var byCat = {};
       ORDER.forEach(function (cat) { byCat[cat] = nodes.filter(function (n) { return n.cat === cat; }); });
 
-      var t = d3.zoomIdentity, lastK = 1, pending = false;
+      var t = d3.zoomIdentity, lastK = 1, pending = false, filtering = false;
       function draw() {
         pending = false;
         var k = t.k;
@@ -115,10 +128,14 @@
         ctx.fillStyle = "#d9dde1"; ctx.fill(base);
         ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 0.6 / k; ctx.stroke(base);
         ctx.lineWidth = 1 / k;
+        if (filtering) {  // points left out by the search stay visible as faint grey dots
+          ctx.fillStyle = "rgba(90,100,110,.22)";
+          nodes.forEach(function (n) { if (n.off && !hidden[n.cat]) { ctx.beginPath(); ctx.arc(n.x, n.y, 0.6 * R / k, 0, 2 * Math.PI); ctx.fill(); } });
+        }
         ORDER.forEach(function (cat) {
           var r = R / k;
           ctx.fillStyle = STYLE[cat].color;
-          byCat[cat].forEach(function (n) { ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 2 * Math.PI); ctx.fill(); ctx.stroke(); });
+          byCat[cat].forEach(function (n) { if (n.off) return; ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 2 * Math.PI); ctx.fill(); ctx.stroke(); });
         });
         ctx.restore();
       }
@@ -140,7 +157,7 @@
           var list = byCat[ORDER[i]];
           for (var j = list.length - 1; j >= 0; j--) {
             var n = list[j];
-            if ((n.x - x) * (n.x - x) + (n.y - y) * (n.y - y) <= r * r) { hit = n; break; }
+            if (!n.off && (n.x - x) * (n.x - x) + (n.y - y) * (n.y - y) <= r * r) { hit = n; break; }
           }
         }
         canvas.classList.toggle("on-dot", !!hit);
@@ -162,6 +179,37 @@
       var sel = d3.select(canvas).call(zoom);
       document.getElementById("zin").onclick = function () { sel.transition().duration(300).call(zoom.scaleBy, 2.5); };
       document.getElementById("zout").onclick = function () { sel.transition().duration(300).call(zoom.scaleBy, 1 / 2.5); };
+
+      // Search: case- and accent-insensitive, on the names already loaded.
+      // Enter zooms to the results, Escape clears.
+      function norm(str) { return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+      nodes.forEach(function (n) { n.key = norm(n.name); });
+      var input = document.getElementById("q"), count = document.getElementById("count");
+      function search() {
+        var words = norm(input.value).split(/\s+/).filter(Boolean), hits = 0;
+        filtering = words.length > 0;
+        nodes.forEach(function (n) {
+          n.off = !!hidden[n.cat] || !words.every(function (w) { return n.key.indexOf(w) >= 0; });
+          if (!n.off) hits++;
+        });
+        count.textContent = filtering ? hits : "";
+        tip.style.display = "none";
+        redraw();
+      }
+      input.addEventListener("input", search);
+      refresh = function () { layout(lastK); search(); };
+      refresh();  // in case a type was switched off while the data was loading
+      input.addEventListener("keydown", function (ev) {
+        ev.stopPropagation();
+        if (ev.key === "Escape") { input.value = ""; search(); sel.transition().duration(400).call(zoom.transform, d3.zoomIdentity); }
+        if (ev.key !== "Enter" || !filtering) return;
+        var hits = nodes.filter(function (n) { return !n.off; });
+        if (!hits.length) return;
+        var ex = d3.extent(hits, function (n) { return n.x0; }), ey = d3.extent(hits, function (n) { return n.y0; });
+        var k = Math.max(1, Math.min(40, 0.7 / Math.max((ex[1] - ex[0]) / W, (ey[1] - ey[0]) / H, 1e-9)));
+        sel.transition().duration(600).call(zoom.transform,
+          d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-(ex[0] + ex[1]) / 2, -(ey[0] + ey[1]) / 2));
+      });
       draw();
     }).catch(function () { el.innerHTML = '<div class="message">The map data could not be loaded.</div>'; });
   })();

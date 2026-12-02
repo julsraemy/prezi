@@ -420,7 +420,7 @@ Cambridge, Harvard, Oxford, Stanford, Europeana, DPLA
 
 Une communauté mondiale et ouverte. Et ce ne sont que les institutions connues : comme IIIF est ouvert, chacun peut l'implémenter sans le déclarer.
 
-Le consortium IIIF (73 membres en 2026 : 3 membres « Champion », 44 membres à part entière et 26 membres associés, en rouge et orange sur la carte ; liste : https://iiif.io/community/consortium/members/) finance et coordonne la communauté : groupes de travail, rédaction des spécifications, événements. Mais n'importe qui peut participer aux groupes et aux appels communautaires sans en être membre.
+Le consortium IIIF (73 membres en 2026 : 3 membres « Champion », 44 membres à part entière et 26 membres associés, en rouge et bleu sur la carte ; liste : https://iiif.io/community/consortium/members/) finance et coordonne la communauté : groupes de travail, rédaction des spécifications, événements. Mais n'importe qui peut participer aux groupes et aux appels communautaires sans en être membre.
 
 -->
 
