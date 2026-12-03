@@ -1672,6 +1672,40 @@ Cas observé sur e-newspaperarchives.ch. Montre que l'interopérabilité dépend
 
 ---
 
+# Quand une API IIIF n'accepte que certaines tailles
+
+<div style="font-size: 80%;">
+
+L'**Art Institute of Chicago** filtre les tailles d'images entières avec un _worker_ Cloudflare, pour soulager son serveur d'images (Cantaloupe) :
+
+```
+https://www.artic.edu/iiif/2/{identifier}/full/843,/0/default.jpg
+```
+
+- Recommandé : **`843,`**, la taille la plus courante sur leur site, donc probablement **déjà en cache**
+- Image entière : `112,` `200,` `400,` `600,` `800,` `843,` ; domaine public : aussi `1200,` et `1686,`
+- Pourquoi 843 ? Un usage muséal lié aux recommandations sur les **œuvres sous droits**
+- Les **tuiles** annoncées dans l'`info.json` restent autorisées : le zoom profond est censé fonctionner
+- Un compromis : moins de charge, mais un lien avec `1000,` ou `full` **peut ne plus fonctionner**
+
+</div>
+
+<!-- _footer: "Source : [Art Institute of Chicago API, Image Sizes](https://api.artic.edu/docs/#image-sizes)" -->
+
+<!-- 
+
+Exemple vécu : dans plusieurs de mes anciennes présentations, les images demandées en 1000, ou en full ont dû être remplacées par 843,. La syntaxe de l'API Image permet de demander d'autres tailles, mais le serveur décide de ce qu'il accepte.
+
+Contrairement à la diapo précédente, la restriction est documentée publiquement : une personne qui développe un outil peut s'y adapter. Le musée a explicitement cherché à préserver l'usage avec les outils IIIF, en laissant passer les tuiles prévues par l'info.json. La liste des tailles entières correspond à celles de ses propres produits : un outil IIIF générique qui demande une autre taille ne lit pas cette documentation.
+
+Raison invoquée par l'équipe : éviter que le serveur Cantaloupe soit submergé de requêtes. Elle dit avoir constaté une amélioration environ un mois après la mise en place, et a demandé à la communauté si ce worker, écrit sur mesure, pourrait servir à d'autres.
+
+Les deux mécanismes peuvent se cumuler : le 3 décembre 2026, une requête hors navigateur (curl) vers l'info.json et vers l'image en 843, recevait un défi Cloudflare (erreur 403).
+
+-->
+
+---
+
  ![bg opacity:.14](https://iiif.dasch.swiss/0812/5fZk9n63llU-v6bWewMrtCz.jpx/full/max/0/default.jpg)
 
 <!-- _backgroundColor: #465B64  -->
