@@ -729,6 +729,36 @@ La pyramide est une représentation multirésolution de l'image (JPEG2000, TIFF 
 
 ---
 
+# API Image : de la version 2.1 à la 3.0
+
+<div style="font-size: 70%;">
+
+| | [Image API 2.1](https://iiif.io/api/image/2.1/) | [Image API 3.0](https://iiif.io/api/image/3.0/) |
+|---|---|---|
+| Taille maximale (`size`) | `full` ou `max` | `max` uniquement |
+| Agrandissement | selon le serveur | explicite, avec `^` (`^max`, `^1000,`) |
+| Taille canonique | `w,` | `w,h` |
+| Identifiant / type | `@id` | `id`, `type` (`ImageService3`) |
+| Conformité (`profile`) | liste : URI du niveau, puis options | un seul niveau (`level2`) |
+| Options en plus | dans `profile` | `extraFeatures`, `extraFormats`, `extraQualities` |
+
+- **2.1** : [.../full/full/0/default.jpg](https://www.e-manuscripta.ch/i3f/V21/2886901/full/full/0/default.jpg) (e-manuscripta)
+- **3.0** : [.../full/max/0/default.jpg](https://iiif.ptt-archiv.ch/iiif/3/P-38-2-1851-08.jp2/full/max/0/default.jpg) (Archives PTT)
+
+</div>
+
+<!-- 
+
+En 2.1, full est valide pour size ; la spécification annonce seulement (« Deprecation Warning ») son remplacement par max en 3.0. Seul ce full-là disparaît : full reste valable pour la région (full/max = région entière, taille maximale).
+
+max ne veut pas dire « taille d'origine » : c'est la plus grande taille que le serveur accepte de livrer sans agrandissement. L'image des Archives PTT mesure 14 296 × 10 614 pixels, mais son info.json annonce maxArea: 10000000, donc max renvoie une image d'environ 10 mégapixels. Ces limites (maxWidth, maxHeight, maxArea) existent déjà en 2.1.
+
+Écrire max est le choix sûr avec un serveur 2.1 à jour : e-manuscripta renvoie la même image pour full/full et full/max. Un serveur 2.0 ne connaît que full.
+
+-->
+
+---
+
 # API Presentation
 
 L'API Presentation est un service web en **JSON-LD** qui décrit la **structure** et la **mise en page** d'un objet ou d'une collection, afin de piloter une expérience de consultation à distance.
