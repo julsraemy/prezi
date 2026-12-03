@@ -1716,7 +1716,7 @@ L'**Art Institute of Chicago** filtre les tailles d'images entières avec un _wo
 https://www.artic.edu/iiif/2/{identifier}/full/843,/0/default.jpg
 ```
 
-- Recommandé : **`843,`**, la taille la plus courante sur leur site, donc probablement **déjà en cache**
+- Recommandé : **`843,`**, la taille la plus courante sur leur site, donc probablement **déjà en cache**, par exemple : https://www.artic.edu/iiif/2/1542469c-b658-6e13-5701-dad656f51733/full/843,/0/default.jpg 
 - Image entière : `112,` `200,` `400,` `600,` `800,` `843,` ; domaine public : aussi `1200,` et `1686,`
 - Pourquoi 843 ? Un usage lié aux [recommandations des musées d'art nord-américains](https://aamd.org/document/guidelines-for-the-use-of-copyrighted-materials-and-works-of-art-by-art-museums) (AAMD) sur les œuvres sous droits, fondées sur le _fair use_ **états-unien**
 - Les **tuiles** annoncées dans l'`info.json` restent autorisées : le zoom profond est censé fonctionner
