@@ -1708,7 +1708,7 @@ Cas observé sur e-newspaperarchives.ch. Montre que l'interopérabilité dépend
 
 # Quand un filtre devant l'API restreint les tailles d'images
 
-<div style="font-size: 80%;">
+<div style="font-size: 75%;">
 
 L'**Art Institute of Chicago** filtre les tailles d'images entières avec un _worker_ Cloudflare, pour soulager son serveur d'images (Cantaloupe) :
 
@@ -1716,7 +1716,7 @@ L'**Art Institute of Chicago** filtre les tailles d'images entières avec un _wo
 https://www.artic.edu/iiif/2/{identifier}/full/843,/0/default.jpg
 ```
 
-- Recommandé : **`843,`**, la taille la plus courante sur leur site, donc probablement **déjà en cache**, par exemple : https://www.artic.edu/iiif/2/1542469c-b658-6e13-5701-dad656f51733/full/843,/0/default.jpg 
+- Recommandé : **`843,`**, la taille la plus courante sur leur site, donc probablement **déjà en cache**, par exemple : https://www.artic.edu/iiif/2/1542469c-b658-6e13-5701-dad656f51733/full/843,/0/default.jpg ([Hiroshige, 1855](https://www.artic.edu/artworks/130579/), CC0)
 - Image entière : `112,` `200,` `400,` `600,` `800,` `843,` ; domaine public : aussi `1200,` et `1686,`
 - Pourquoi 843 ? Un usage lié aux [recommandations des musées d'art nord-américains](https://aamd.org/document/guidelines-for-the-use-of-copyrighted-materials-and-works-of-art-by-art-museums) (AAMD) sur les œuvres sous droits, fondées sur le _fair use_ **états-unien**
 - Les **tuiles** annoncées dans l'`info.json` restent autorisées : le zoom profond est censé fonctionner
@@ -1848,13 +1848,15 @@ Snydman, S., Sanderson, R., & Cramer, T. (2015). The International Image Interop
 
 # Crédits photographiques
 
-<div style="font-size: 52%;">
+<div style="font-size: 50%;">
 
 Kaiser, Isabelle. _Sous les étoiles : poésies_. Genève : H. Georg, 1890. Zentralbibliothek Zürich, CFM K 955. e-rara. https://doi.org/10.3931/e-rara-139152 (domaine public)
 
 Postverwaltung Generaldirektion. _Tableau des courses postales de l'administration des postes de la Confédération suisse / Kurs-Karte der schweizerischen Postverwaltung_ (postes, chemins de fer, bateaux à vapeur). Août 1851. Archives PTT, P-38-2-1851-08. https://mfk.rechercheonline.ch/pttarchiv:188028 (hors délai de protection)
 
 Lee, Russell. _Grain elevators, Caldwell, Idaho_. Juillet 1941. Diapositive couleur. Farm Security Administration/Office of War Information Color Photographs, Library of Congress, Prints and Photographs Division, LC-DIG-fsac-1a34206. https://hdl.loc.gov/loc.pnp/fsac.1a34206 (aucune restriction de publication connue)
+
+Utagawa Hiroshige (歌川 広重). _Iyo Province: Saijo (Iyo, Saijo)_, de la série _Famous Places in the Sixty Provinces (Rokujuyoshu meisho zue)_. 1855. Gravure sur bois en couleurs, oban. Art Institute of Chicago, don de Mr. et Mrs. Harold G. Henderson, 1965.999. https://www.artic.edu/artworks/130579/ ([CC0](https://creativecommons.org/publicdomain/zero/1.0/))
 
 Images de la diapositive « Les images sont des vecteurs d'information fondamentaux » (domaine public, sauf mention contraire) :
 
