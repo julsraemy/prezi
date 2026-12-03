@@ -739,7 +739,7 @@ La pyramide est une représentation multirésolution de l'image (JPEG2000, TIFF 
 | Agrandissement | selon le serveur | explicite, avec `^` (`^max`, `^1000,`) |
 | Taille canonique | `w,` | `w,h` |
 | Identifiant / type | `@id` | `id`, `type` (`ImageService3`) |
-| Conformité (`profile`) | liste : URI du niveau, puis options | un seul niveau (`level2`) |
+| Conformité (`profile`) | liste : URI du niveau (0, 1 ou 2), puis options | une seule valeur : `level0`, `level1` ou `level2` |
 | Options en plus | dans `profile` | `extraFeatures`, `extraFormats`, `extraQualities` |
 
 - **2.1** : [.../full/full/0/default.jpg](https://www.e-manuscripta.ch/i3f/V21/2886901/full/full/0/default.jpg) (e-manuscripta)
