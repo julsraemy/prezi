@@ -737,7 +737,7 @@ La pyramide est une représentation multirésolution de l'image (JPEG2000, TIFF 
 |---|---|---|
 | Taille maximale (`size`) | `full` ou `max` | `max` uniquement |
 | Agrandissement | selon le serveur | explicite, avec `^` (`^max`, `^1000,`) |
-| Taille canonique | `w,` | `w,h` |
+| Taille canonique | `w,` (ou `full`) | `w,h` (ou `max`) ; `w,` fonctionne toujours |
 | Identifiant / type | `@id` | `id`, `type` (`ImageService3`) |
 | Conformité (`profile`) | liste : URI du niveau (0, 1 ou 2), puis options | une seule valeur : `level0`, `level1` ou `level2` |
 | Options en plus | dans `profile` | `extraFeatures`, `extraFormats`, `extraQualities` |
@@ -749,11 +749,15 @@ La pyramide est une représentation multirésolution de l'image (JPEG2000, TIFF 
 
 <!-- 
 
-En 2.1, full est valide pour size ; la spécification annonce seulement (« Deprecation Warning ») son remplacement par max en 3.0. Seul ce full-là disparaît : full reste valable pour la région (full/max = région entière, taille maximale).
+full et max : en 2.1, full est valide pour size, et son remplacement par max en 3.0 est déjà annoncé. full reste valable pour la région (full/max = région entière, taille maximale).
 
-max ne veut pas dire « taille d'origine » : c'est la plus grande taille que le serveur accepte de livrer sans agrandissement. L'image des Archives PTT mesure 14 296 × 10 614 pixels, mais son info.json annonce maxArea: 10000000, donc max renvoie une image d'environ 10 mégapixels. Ces limites (maxWidth, maxHeight, maxArea) existent déjà en 2.1.
+max ne veut pas dire « taille d'origine », mais la plus grande taille que le serveur accepte de livrer sans agrandissement. L'image des Archives PTT mesure 14 296 × 10 614 pixels, mais son info.json annonce maxArea: 10000000 : max renvoie environ 10 mégapixels.
 
-Écrire max est le choix sûr avec un serveur 2.1 à jour : e-manuscripta renvoie la même image pour full/full et full/max. Un serveur 2.0 ne connaît que full.
+Taille canonique, en clair : on peut demander la même image de plusieurs façons, comme une adresse postale écrite avec ou sans abréviations. La forme canonique est l'écriture de référence. Pour un ordinateur, deux adresses différentes sont deux demandes différentes : si tout le monde écrit la même, le serveur prépare l'image une fois et la ressert (cache).
+
+Ce qui change (w = largeur, h = hauteur) : en 2.1, on donne la largeur (894,) et le serveur calcule la hauteur, ici 663,74, donc 663 ou 664 selon l'arrondi. En 3.0, on recopie les deux valeurs de l'info.json (894,663). Une visionneuse le fait toute seule ; à la main, w, reste plus pratique et fonctionne très bien en 3.0 (obligatoire aux niveaux 1 et 2).
+
+Exemple à venir : le 843, de l'Art Institute of Chicago est le même pour toutes les images, alors que la hauteur change d'une œuvre à l'autre.
 
 -->
 
