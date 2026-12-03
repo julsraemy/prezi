@@ -1684,13 +1684,15 @@ https://www.artic.edu/iiif/2/{identifier}/full/843,/0/default.jpg
 
 - Recommandé : **`843,`**, la taille la plus courante sur leur site, donc probablement **déjà en cache**
 - Image entière : `112,` `200,` `400,` `600,` `800,` `843,` ; domaine public : aussi `1200,` et `1686,`
-- Pourquoi 843 ? Un usage muséal lié aux recommandations sur les **œuvres sous droits**
+- Pourquoi 843 ? Un usage lié aux [recommandations des musées d'art nord-américains](https://aamd.org/document/guidelines-for-the-use-of-copyrighted-materials-and-works-of-art-by-art-museums) (AAMD) sur les œuvres sous droits, fondées sur le _fair use_ **états-unien**
 - Les **tuiles** annoncées dans l'`info.json` restent autorisées : le zoom profond est censé fonctionner
 - Un compromis : moins de charge, mais un lien avec `1000,` ou `full` **peut ne plus fonctionner**
 
+https://api.artic.edu/docs/#image-sizes
+
 </div>
 
-<!-- _footer: "Source : [Art Institute of Chicago API, Image Sizes](https://api.artic.edu/docs/#image-sizes)" -->
+
 
 <!-- 
 
