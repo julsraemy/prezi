@@ -1672,7 +1672,7 @@ Cas observé sur e-newspaperarchives.ch. Montre que l'interopérabilité dépend
 
 ---
 
-# Quand une API IIIF n'accepte que certaines tailles
+# Quand un filtre devant l'API restreint les tailles d'images
 
 <div style="font-size: 80%;">
 
