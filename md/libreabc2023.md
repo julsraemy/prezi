@@ -160,7 +160,7 @@ J'en ai maintenant terminé avec cette phase exploratoire et je vais vous parler
 <!-- _footer: "Toutes les images sont conformes à l'API Image de IIIF, vérifiez [le code source HTML](https://julsraemy.ch/prezi/libreabc2023.html)" -->
 
 ![bg opacity:.4](https://images.collections.yale.edu/iiif/2/ycba:4f227f08-7842-46cc-b05a-e3c6a4614cc1/1319,2496,6055,6201/1000,/0/default.jpg)
-![bg opacity:.4](https://www.artic.edu/iiif/2/400aafd7-392c-cd87-b8b4-0ff2faedf967/full/1000,/0/default.jpg)
+![bg opacity:.4](https://www.artic.edu/iiif/2/400aafd7-392c-cd87-b8b4-0ff2faedf967/full/843,/0/default.jpg)
 ![bg opacity:.4](https://e-codices.ch/loris/fmb%2Ffmb-cb-0600a%2Ffmb-cb-0600a_004.jp2/73,2219,963,1142/1000,/0/default.jpg)
 
 
@@ -510,7 +510,7 @@ Yale University Library, Yale Center for British Art, Yale Peabody Museum, Yale 
 
 - Bibliographie complète sur Zotero : https://www.zotero.org/groups/5145178/raemy-libreabc/library
 - Photographies de la société suisse des traditions populaires (SSTP). Licence : CC BY-NC 4.0
-  - [Blick auf das Spalentor]. Basel, 1938. Ernst Brunner. SGV_12N_00115 
-  - [Katze auf einer Mauer]. Ort und Datum unbekannt. Ernst Brunner. SGV_12N_19553
-  - [Katze]. Ort und Datum unbekannt. Ernst Brunner. SGV_12N_19566
+  - [Blick auf das Spalentor]. Basel, 1938. Ernst Brunner. SGV_12N_00115. https://ark.dasch.swiss/ark:/72163/1/0812/6mo320CeXUqvWftaKoKPWws
+  - [Katze auf einer Mauer]. Ort und Datum unbekannt. Ernst Brunner. SGV_12N_19553. https://ark.dasch.swiss/ark:/72163/1/0812/9Uux7KkDW92sHVgDliEHbwV
+  - [Katze]. Ort und Datum unbekannt. Ernst Brunner. SGV_12N_19566. https://ark.dasch.swiss/ark:/72163/1/0812/q3EhON7rUKqUp8NXRHkQ6A0
 

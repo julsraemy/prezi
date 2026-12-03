@@ -248,8 +248,6 @@ Most of the components of these triples use Uniform Resource Identifiers (URIs) 
 
 # <!-- fit  --> $I$ — Defining Cultural Heritage Data
 
-![bg contain 95% right:28%](https://www.artic.edu/iiif/2/dec724f1-cb53-f8a7-8599-0b30ce0267e9/full/full/0/default.jpg)
-
 ### Heterogeneity 
 
 1. Cultural heritage data refer to digital or data-driven affordances of cultural heritage, embodying **a rich and varied compilation of insights  originating from a variety of disciplines, techniques, traditions, positions and technologies**. It encompasses both tangible and intangible aspects of a society's culture as well as natural heritage. 
@@ -259,8 +257,6 @@ Most of the components of these triples use Uniform Resource Identifiers (URIs) 
 In three parts...
 
 -->
-
-<!-- _footer: "Male Face Mask (Zamble). https://www.artic.edu/artworks/239464" -->
 
 ---
 
@@ -472,9 +468,9 @@ Examples of specifications following the LOUD design principles:
 
 <!-- _footer: "All images come from the Art Institute Chicago's platform and are IIIF-compliant, check the source code" -->
 
-![bg opacity:.4](https://www.artic.edu/iiif/2/a6b1cdb3-accf-a52f-78df-cb39de3be5c6/full/1000,/0/default.jpg)
-![bg opacity:.4](https://www.artic.edu/iiif/2/400aafd7-392c-cd87-b8b4-0ff2faedf967/full/1000,/0/default.jpg)
-![bg opacity:.4](https://www.artic.edu/iiif/2/1542469c-b658-6e13-5701-dad656f51733/full/1000,/0/default.jpg)
+![bg opacity:.4](https://www.artic.edu/iiif/2/a6b1cdb3-accf-a52f-78df-cb39de3be5c6/full/843,/0/default.jpg)
+![bg opacity:.4](https://www.artic.edu/iiif/2/400aafd7-392c-cd87-b8b4-0ff2faedf967/full/843,/0/default.jpg)
+![bg opacity:.4](https://www.artic.edu/iiif/2/1542469c-b658-6e13-5701-dad656f51733/full/843,/0/default.jpg)
 
 # <!-- fit --> Images are fundamental carriers of information
 
@@ -827,7 +823,7 @@ Black and White Negative modelled as a `DigitalObject`
 
 
 
-<!-- _footer: "https://archiv.sgv-sstp.ch/resource/422236" --> 
+<!-- _footer: "https://ark.dasch.swiss/ark:/72163/1/0812/Ogr2SJ1rWLu6Gd7CXcRiagl" --> 
 
 ---
 
@@ -999,9 +995,9 @@ An important proposition arises from the observation that adherence to the \ac{L
 ![bg opacity:.2](https://iiif.dasch.swiss/0812/4nRoagkhDye-PkDwbBAe8H8.jpx/full/1000,/0/default.jpg)
 
 ### Image Credits
-- [Blick auf das Spalentor]. Basel, 1938. Ernst Brunner. SGV_12N_00115 
-- [Ringtanz während der Masüras auf der Alp Sura]. Guarda, 1939. SGV_12N_08589
-- [Katze auf einer Mauer]. Ort und Datum unbekannt. Ernst Brunner. SGV_12N_19553
-- [Katze]. Ort und Datum unbekannt. Ernst Brunner. SGV_12N_19566
+- [Blick auf das Spalentor]. Basel, 1938. Ernst Brunner. SGV_12N_00115. https://ark.dasch.swiss/ark:/72163/1/0812/6mo320CeXUqvWftaKoKPWws
+- [Ringtanz während der Masüras auf der Alp Sura]. Guarda, 1939. SGV_12N_08589. https://ark.dasch.swiss/ark:/72163/1/0812/T6ITgGbkVomteyknedSDsA7
+- [Katze auf einer Mauer]. Ort und Datum unbekannt. Ernst Brunner. SGV_12N_19553. https://ark.dasch.swiss/ark:/72163/1/0812/9Uux7KkDW92sHVgDliEHbwV
+- [Katze]. Ort und Datum unbekannt. Ernst Brunner. SGV_12N_19566. https://ark.dasch.swiss/ark:/72163/1/0812/q3EhON7rUKqUp8NXRHkQ6A0
 
-These images are part of the [photographic archives of the Swiss Society for Folklore Studies](https://archiv.sgv-sstp.ch/). Licence: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/legalcode)
+These images are part of the [photographic archives of the Swiss Society for Folklore Studies](https://www.ekws.ch/de/archiv). Licence: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/legalcode)

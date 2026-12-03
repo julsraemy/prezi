@@ -111,8 +111,6 @@ From data to cultural heritage data. And I will divide this section into three p
 
 # <!-- fit  --> $I$ — Defining Cultural Heritage Data
 
-![bg contain 95% right:28%](https://www.artic.edu/iiif/2/dec724f1-cb53-f8a7-8599-0b30ce0267e9/full/full/0/default.jpg)
-
 ### Heterogeneity 
 
 1. Cultural heritage data refer to digital or data-driven affordances of cultural heritage, embodying **a rich and varied compilation of insights  originating from a variety of disciplines, techniques, traditions, positions and technologies**. It encompasses both tangible and intangible aspects of a society's culture. 
@@ -125,8 +123,6 @@ And on the right-hand side, there is a Male Face Mask from the Guro culture that
 
 
 -->
-
-<!-- _footer: "Male Face Mask (Zamble). https://www.artic.edu/artworks/239464" -->
 
 ---
 
@@ -347,10 +343,10 @@ https://www.artic.edu/digital-publications/37/perspectives-on-data/28/iterative-
 ![bg opacity:.2](https://iiif.dasch.swiss/0812/5fZk9n63llU-v6bWewMrtCz.jpx/full/1000,/0/default.jpg)
 
 ## Image Credits
-- [Blick auf das Spalentor]. Basel, 1938. Ernst Brunner. SGV_12N_00115 
-- [Katze auf einer Mauer]. Ort und Datum unbekannt. Ernst Brunner. SGV_12N_19553
+- [Blick auf das Spalentor]. Basel, 1938. Ernst Brunner. SGV_12N_00115. https://ark.dasch.swiss/ark:/72163/1/0812/6mo320CeXUqvWftaKoKPWws
+- [Katze auf einer Mauer]. Ort und Datum unbekannt. Ernst Brunner. SGV_12N_19553. https://ark.dasch.swiss/ark:/72163/1/0812/9Uux7KkDW92sHVgDliEHbwV
 
-These images are part of the [photographic archives of the Swiss Society for Folklore Studies](https://archiv.sgv-sstp.ch/). Licence: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/legalcode)
+These images are part of the [photographic archives of the Swiss Society for Folklore Studies](https://www.ekws.ch/de/archiv). Licence: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/legalcode)
 
 <!-- PIA: Context of my research - where we leverage three collections of the Swiss Society for Fokflore Studies. -->
 

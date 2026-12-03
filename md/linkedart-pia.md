@@ -73,7 +73,7 @@ We explore the phases of the analogue and digital archive from the perspectives 
 - **SGV_10 Familie Kreis** - Vernacular Photography
 - **SGV_12 Ernst Brunner** - Photojournalism
 
-[https://archiv.sgv-sstp.ch](https://archiv.sgv-sstp.ch)
+[https://www.ekws.ch/de/archiv](https://www.ekws.ch/de/archiv)
 
 --- 
 
@@ -311,7 +311,7 @@ _Conveying semantically enriched events and as a benchmark against other collect
 Black and White Negative modelled as a `DigitalObject`
 
 
-- https://archiv.sgv-sstp.ch/resource/422236
+- https://ark.dasch.swiss/ark:/72163/1/0812/Ogr2SJ1rWLu6Gd7CXcRiagl
 - https://participatory-archives.ch/s/explore/item/232922
 
 ---
@@ -372,7 +372,7 @@ Black and White Negative modelled as a `DigitalObject`
           "format": "text/html",
           "access_point": [
             {
-              "id": "https://archiv.sgv-sstp.ch/resource/422236",
+              "id": "https://ark.dasch.swiss/ark:/72163/1/0812/Ogr2SJ1rWLu6Gd7CXcRiagl",
               "type": "DigitalObject"
             }
           ],
@@ -760,10 +760,10 @@ Many thanks to:
 ![bg opacity:.2](https://iiif.dasch.swiss/0812/2z2vWczu8BU-kPpspxL78cS.jpx/full/max/0/default.jpg)
 
 ### Image Credits
-- [Blick auf das Spalentor]. Basel, 1938. Ernst Brunner. SGV_12N_00115 
-- [Katze auf einer Mauer]. Ort und Datum unbekannt. Ernst Brunner. SGV_12N_19553
-- [Ringtanz während der Masüras auf der Alp Sura]. Guarda, 1939. SGV_12N_08589
-- ["Steffenbach-Brücke" der Furka-Bahn: Bau und Erneuern der Brücke]. Kanton Wallis, 1950. Ernst Brunner. SGV_12N_36937
+- [Blick auf das Spalentor]. Basel, 1938. Ernst Brunner. SGV_12N_00115. https://ark.dasch.swiss/ark:/72163/1/0812/6mo320CeXUqvWftaKoKPWws
+- [Katze auf einer Mauer]. Ort und Datum unbekannt. Ernst Brunner. SGV_12N_19553. https://ark.dasch.swiss/ark:/72163/1/0812/9Uux7KkDW92sHVgDliEHbwV
+- [Ringtanz während der Masüras auf der Alp Sura]. Guarda, 1939. SGV_12N_08589. https://ark.dasch.swiss/ark:/72163/1/0812/T6ITgGbkVomteyknedSDsA7
+- ["Steffenbach-Brücke" der Furka-Bahn: Bau und Erneuern der Brücke]. Kanton Wallis, 1950. Ernst Brunner. SGV_12N_36937. https://ark.dasch.swiss/ark:/72163/1/0812/ODlFFvdYVc=xa_VyOACHoAf
 
-These images are part of the [photographic archives of the Swiss Society for Folklore Studies](https://archiv.sgv-sstp.ch/). Licence: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/legalcode)
+These images are part of the [photographic archives of the Swiss Society for Folklore Studies](https://www.ekws.ch/de/archiv). Licence: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/legalcode)
 
