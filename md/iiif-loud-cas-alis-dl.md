@@ -1771,14 +1771,15 @@ Les deux mécanismes peuvent se cumuler : le 3 décembre 2026, une requête hors
 
 <div style="font-size: 75%;">
 
-| Concept vu ce matin | Exercice |
+| Concept vu ce matin | Echauffement/Exercice |
 |---|---|
-| URL de l'API Image, `info.json` | **1)** Manipuler l'API IIIF Image |
-| Identifiants, redirections, négociation de contenu | **2)** Tester les Cool URIs et les PID |
+| Modélisation des métadonnées | **1)** Sémantiser une notice descriptive et ses contextes |
+| URL de l'API Image, `info.json` | **2)** Manipuler l'API IIIF Image |
 | Manifest, Collection, visionneuses | **a)** Constituer une collection IIIF autour d'Isabelle Kaiser |
 | Ranges, granularité | **b)** La structure des Manifests sur e-periodica |
 | Liens entre Linked Art et IIIF | **d)** IIIF et Linked Art sur LUX |
 | Autorités, Wikidata comme hub | **e)** Interroger Wikidata avec SPARQL |
+| Identifiants, redirections, négociation de contenu | **f)** Tester les Cool URIs et les PID |
 
 </div>
 
@@ -1834,7 +1835,7 @@ Raemy, J. A., & Sanderson, R. (2024). Analysis of the Usability of Automatically
 
 Sanderson, R. (2018, May 15). *Shout it Out: LOUD*. EuropeanaTech Conference 2018, Rotterdam, the Netherlands. https://www.slideshare.net/Europeana/shout-it-out-loud-by-rob-sanderson-europeanatech-conference-2018
 
-Sanderson, R. (2019, June 27). *The Importance of being LOUD*. Keynote presented at the IIIF Conference, Göttingen, Germany. https://www.slideshare.net/azaroth42/the-importance-of-being-loud
+Sanderson, R. (2019, June 27). *The Importance of being LOUD*. https://www.slideshare.net/azaroth42/the-importance-of-being-loud
 
 Snydman, S., Sanderson, R., & Cramer, T. (2015). The International Image Interoperability Framework (IIIF): A community & technology approach for web-based images. *Archiving Conference*, *12*, 16–21. https://doi.org/10.2352/issn.2168-3204.2015.12.1.art00005
 
