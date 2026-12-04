@@ -133,7 +133,7 @@ Question à la salle (à main levée) : qui a déjà écrit une requête SPARQL 
 ![bg opacity:.3](https://media.getty.edu/iiif/image/0dd0592d-5542-4590-a9f5-571864e1c68c/full/1000,/0/default.jpg)
 ![bg opacity:.3](https://books-as-data.ch/media/iiif/3/gbooks/ubbs-00120093_00000398.jp2/full/1000,/0/default.jpg)
 ![bg opacity:.3](https://iiif.hedera.unige.ch/iiif/2/bodmerlab/1072205288/1072205288_015.jpg/full/1000,/0/default.jpg)
-![bg opacity:.3](https://iiif.eluxemburgensia.lu/image/iiif/2/ark%3A70795%2Fc5zqn373f0%2Fpages%2F1/full/1000,/0/default.jpg)
+![bg opacity:.3](https://iiif.io/api/image/3.0/example/reference/4ce82cef49fb16798f4c2440307c3d6f-newspaper-p1/full/1000,/0/default.jpg)
 
 ## <!-- fit --> Les images sont des vecteurs d'information fondamentaux
 
@@ -143,7 +143,7 @@ Quatre images, quatre institutions, toutes servies en IIIF :
 - Vincent van Gogh, Portrait de Joseph Roulin, J. Paul Getty Museum : https://www.getty.edu/art/collection/object/103QZR
 - Basel, Universitätsbibliothek, UBH Rb 1982, via Books as Data : https://n2t.net/ark:24630/gbp1119495675p0.de
 - PB 3 Papyri, Fondation Martin Bodmer, via BodmerLab (UNIGE) : https://bodmerlab.unige.ch/fr/constellations/papyri/barcode/1072205288
-- De Letzeburger, nº 1 (05.05.1872), p. 1, numérisé par la Bibliothèque nationale du Luxembourg : https://persist.lu/ark:70795/c5zqn373f0/pages/1
+- Berliner Tageblatt - 1925-02-16, via Europeana :  https://www.europeana.eu/portal/record/9200355/BibliographicResource_3000096302605.html
 
 -->
 
@@ -1864,7 +1864,7 @@ Images de la diapositive « Les images sont des vecteurs d'information fondament
 - Van Gogh, Vincent. _Portrait of Joseph Roulin_. J. Paul Getty Museum, Los Angeles. https://www.getty.edu/art/collection/object/103QZR
 - Basel, Universitätsbibliothek, UBH Rb 1982. Books as Data. https://n2t.net/ark:24630/gbp1119495675p0.de ([No Copyright – Non-Commercial Use Only](https://rightsstatements.org/vocab/NoC-NC/1.0/))
 - PB 3 Papyri. BodmerLab, Université de Genève. https://bodmerlab.unige.ch/fr/constellations/papyri/barcode/1072205288
-- _De Letzeburger_, nº 1 (05.05.1872), p. 1. Numérisé par la Bibliothèque nationale du Luxembourg. https://persist.lu/ark:70795/c5zqn373f0/pages/1
+- _Berliner Tageblatt - 1925-02-16_ Staatsbibliothek zu Berlin - Preußischer Kulturbesitz. via Europeana. https://www.europeana.eu/portal/record/9200355/BibliographicResource_3000096302605.html 
 
 
 Images du [Fonds photographique de l'Anthropologie culturelle suisse (ACS)](https://www.ekws.ch/), anciennement _Société suisse des traditions populaires_ (SSTP), à Bâle. Licence : CC BY-NC 4.0
