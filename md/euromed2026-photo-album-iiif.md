@@ -57,6 +57,12 @@ Online | 4th November 2026
 
 </div>
 
+<div style="text-align: center; font-size: 50%; margin-top: 0.6em;">
+
+Paper (preprint, submitted to the EuroMed 2026 proceedings, Springer Nature): https://doi.org/10.48620/103225
+
+</div>
+
 <!--
 [0:30]
 
@@ -311,7 +317,9 @@ If asked about users: archivists, family members or automated systems such as ha
 
 # References
 
-<div style="font-size: 48%;">
+<div style="font-size: 42%;">
+
+Cornut, M., & Raemy, J. A. (2026). *Rethinking Photo Album Representation Through IIIF* [Preprint]. Submitted to the 11th International Conference on Digital Heritage (EuroMed 2026) proceedings (Springer Nature). https://doi.org/10.48620/103225
 
 Cornut, M., Raemy, J. A., & Spiess, F. (2023). Annotations as Knowledge Practices in Image Archives: Application of Linked Open Usable Data and Machine Learning. *Journal on Computing and Cultural Heritage*, *16*(4), 1-19. https://doi.org/10.1145/3625301
 

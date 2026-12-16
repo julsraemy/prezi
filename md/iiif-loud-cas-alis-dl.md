@@ -1123,7 +1123,7 @@ IIIF lui-même réutilise le Web Annotation Data Model : dans un Manifest, l'ima
 
 <div style="font-size: 55%;">
 
-Manifest IIIF : https://julsraemy.ch/hostiiing/manifests/SGV_10A_00031_layers.json | [Cornut & Raemy 2026]
+Manifest IIIF : https://julsraemy.ch/hostiiing/manifests/SGV_10A_00031_layers.json | [Cornut & Raemy 2026a]
 
 </div>
 
@@ -1151,7 +1151,7 @@ Au passage, l'interopérabilité à l'œuvre : la capture par défaut vient de M
 
 <div style="font-size: 55%;">
 
-Outil : [iiif-photoalbum](https://github.com/Participatory-Image-Archives/iiif-photoalbum) [Raemy 2026b], construit avec [iiif-prezi3](https://iiif-prezi.github.io/iiif-prezi3/)
+Schéma : [Cornut & Raemy 2026b] | Outil : [iiif-photoalbum](https://github.com/Participatory-Image-Archives/iiif-photoalbum) [Raemy 2026b], construit avec [iiif-prezi3](https://iiif-prezi.github.io/iiif-prezi3/)
 
 </div>
 
@@ -1813,7 +1813,9 @@ Rappel de l'organisation : 15 min d'échauffement collectif (1 et 2), puis 60 mi
 
 <div style="font-size: 40%;">
 
-Cornut, M., & Raemy, J. A. (2026, November 4). *Rethinking Photo Album Representation Through IIIF* [Presentation]. 11th International Conference on Digital Heritage (EuroMed 2026), Online. Zenodo. https://doi.org/10.5281/zenodo.23762493
+Cornut, M., & Raemy, J. A. (2026a). *Rethinking Photo Album Representation Through IIIF*. 11th International Conference on Digital Heritage (EuroMed 2026). https://doi.org/10.48620/103225
+
+Cornut, M., & Raemy, J. A. (2026b, November 4). *Rethinking Photo Album Representation Through IIIF* [Presentation]. 11th International Conference on Digital Heritage (EuroMed 2026), Online. Zenodo. https://doi.org/10.5281/zenodo.23762493
 
 Cornut, M., Raemy, J. A., & Spiess, F. (2023). Annotations as Knowledge Practices in Image Archives: Application of Linked Open Usable Data and Machine Learning. *Journal on Computing and Cultural Heritage*, *16*(4), 1–19. https://doi.org/10.1145/3625301
 
